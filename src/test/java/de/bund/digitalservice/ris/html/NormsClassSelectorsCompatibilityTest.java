@@ -6,6 +6,7 @@ import de.bund.digitalservice.ris.html.service.xslt.NormsXsltTransformer;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import javax.xml.transform.stream.StreamSource;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -16,7 +17,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Portal team is using query selector to extract Norm content. This test ensures that any XSLT
- * changes that would break the selectors are detected.
+ * changes that would break the selectors are detected. This test server as a contract of sorts. If
+ * anything is changed then both teams need to be aware of it.
  */
 class NormsClassSelectorsCompatibilityTest {
 
@@ -48,13 +50,17 @@ class NormsClassSelectorsCompatibilityTest {
   void transformNorm_officialTocSelectorFindsTocAndItsNotes() throws IOException {
     Document document = transform("preambleFormulaAndTocNotes.xml");
 
-    assertThat(
-            document.select(
-                ".official-toc, .eingangsformel .inhaltsuebersicht .nichtamtliche-fussnoten"))
+    assertThat(document.select(".official-toc"))
+        .as("Official table of contents")
+        .singleElement()
         .extracting(Element::text)
-        .containsExactly(
-            "Abschnitt 1",
-            "Inhalts\u00fcbersicht: Note attached to the official table of contents");
+        .isEqualTo("Abschnitt 1");
+
+    assertThat(document.select(".eingangsformel .inhaltsuebersicht .nichtamtliche-fussnoten"))
+        .as("Unofficial footnote attached to official table of contents")
+        .singleElement()
+        .extracting(Element::text)
+        .isEqualTo("Inhalts\u00fcbersicht: Note attached to the official table of contents");
   }
 
   @Test
@@ -62,6 +68,7 @@ class NormsClassSelectorsCompatibilityTest {
     Document document = transform("proprietary.xml");
 
     assertThat(document.select(".akn-proprietary .ris-standangabe:not([data-type='hinweis'])"))
+        .as("Status notices excluding hints")
         .extracting(Element::text)
         .containsExactly(
             "Neugefasst durch Bek. v. 01.01.2000 I 123",
@@ -87,10 +94,8 @@ class NormsClassSelectorsCompatibilityTest {
   }
 
   private Document transform(String fixture) throws IOException {
-    var source =
-        new StreamSource(
-            new ByteArrayInputStream(
-                Files.readAllBytes(TestResources.path("/samples/norms/" + fixture))));
+    Path fixturePath = TestResources.path("/samples/norms/" + fixture);
+    var source = new StreamSource(new ByteArrayInputStream(Files.readAllBytes(fixturePath)));
     return Jsoup.parse(transformer.transformNorm(source, "deu", "res://", "regelungstext-1"));
   }
 }
