@@ -15,7 +15,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 /**
- * Portal team is using query selector to extract Norm content. This test ensures that and XSLT
+ * Portal team is using query selector to extract Norm content. This test ensures that any XSLT
  * changes that would break the selectors are detected.
  */
 class NormsClassSelectorsCompatibilityTest {
