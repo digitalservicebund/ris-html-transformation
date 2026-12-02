@@ -25,6 +25,7 @@
                     <ris:standangabe type="stand">
                         Zuletzt geändert durch Art. 1337 G v. 7.3.2025 I Nr. 1
                     </ris:standangabe>
+                    <ris:standangabe type="hinweis">Hinweis zur Standangabe</ris:standangabe>
                 </ris:legalDocML.de_metadaten>
             </akn:proprietary>
         </akn:meta>
