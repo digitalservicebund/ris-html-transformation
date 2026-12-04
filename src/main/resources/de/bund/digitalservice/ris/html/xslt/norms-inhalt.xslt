@@ -604,9 +604,12 @@
         </section>
     </xsl:template>
 
-    <xsl:template match="ris:legalDocML.de_metadaten">
+    <!-- Ignore proprietary metadata that has no explicit HTML mapping -->
+    <xsl:template match="akn:proprietary//*" priority="1"/>
+
+    <xsl:template match="ris:legalDocML.de_metadaten" priority="10">
         <dl>
-            <xsl:apply-templates select="@* | node()[not(self::ris:standangabe)]" />
+            <xsl:apply-templates select="ris:vollzitat" />
             <xsl:if test="./ris:standangabe">
                 <dt>Standangabe</dt>
                 <!-- Process all standangabe elements to create dd elements -->
@@ -615,13 +618,13 @@
         </dl>
     </xsl:template>
 
-    <xsl:template match="ris:legalDocML.de_metadaten/ris:vollzitat">
+    <xsl:template match="ris:legalDocML.de_metadaten/ris:vollzitat" priority="10">
         <dt>Vollzitat</dt>
         <dd class="ris-vollzitat">
             <xsl:value-of select="."/>
         </dd>
     </xsl:template>
-    <xsl:template match="ris:standangabe">
+    <xsl:template match="ris:standangabe" priority="10">
         <dd class="ris-standangabe">
             <xsl:apply-templates select="@*" />
             <xsl:value-of select="."/>
