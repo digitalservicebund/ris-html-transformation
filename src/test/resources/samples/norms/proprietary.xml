@@ -21,11 +21,35 @@
                         zuletzt durch Artikel 1337 des Gesetzes vom 07. März 2025 (BGBl. 2025 I Nr. 1) geändert worden
                         ist
                     </ris:vollzitat>
+                    <ris:abkuerzung refersTo="interne-abkuerzung" domainTerm="Interne Abkürzung">DummyAbk 1</ris:abkuerzung>
+                    <ris:inkraft date="2000-01-01" />
                     <ris:standangabe type="neuf">Neugefasst durch Bek. v. 01.01.2000 I 123</ris:standangabe>
                     <ris:standangabe type="stand">
                         Zuletzt geändert durch Art. 1337 G v. 7.3.2025 I Nr. 1
                     </ris:standangabe>
                     <ris:standangabe type="hinweis">Hinweis zur Standangabe</ris:standangabe>
+                    <ris:verweise domainTerm="Verweise auf Normen">
+                        <ris:verweisNorm domainTerm="Verweis auf Norm" source="#art-z1">
+                            <ris:typ domainTerm="Verweisungstyp">Dummy-Verweisung</ris:typ>
+                            <ris:ausgangsnorm domainTerm="Ausgangsnorm">Abs 1 S 1</ris:ausgangsnorm>
+                            <ris:bezugsnorm reihenfolge="1" domainTerm="1. Bezugsnorm">
+                                <ris:abkuerzung domainTerm="Abkürzung der 1. Bezugsnorm">DummyNorm</ris:abkuerzung>
+                            </ris:bezugsnorm>
+                        </ris:verweisNorm>
+                    </ris:verweise>
+                    <ris:doknr source="#einleitung-n1">DUMMY000000001</ris:doknr>
+                    <ris:doknr source="#art-z1">DUMMY000000001ART0001</ris:doknr>
+                    <ris:dokumenttypen domainTerm="Dokumenttypen">
+                        <ris:dokumenttyp domainTerm="Dokumenttyp">Gesetz im formellen Sinne</ris:dokumenttyp>
+                        <ris:dokumenttyp domainTerm="Dokumenttyp">Stammnorm</ris:dokumenttyp>
+                        <ris:dokumenttyp domainTerm="Dokumenttyp">Übergangsnorm</ris:dokumenttyp>
+                    </ris:dokumenttypen>
+                    <ris:zuordnung href="#art-z1">
+                        <ris:dokumenttypen domainTerm="Dokumenttypen">
+                            <ris:dokumenttyp domainTerm="Dokumenttyp">Gesetz im formellen Sinne</ris:dokumenttyp>
+                            <ris:dokumenttyp domainTerm="Dokumenttyp">Stammnorm</ris:dokumenttyp>
+                        </ris:dokumenttypen>
+                    </ris:zuordnung>
                 </ris:legalDocML.de_metadaten>
             </akn:proprietary>
         </akn:meta>
