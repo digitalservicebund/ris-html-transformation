@@ -22,7 +22,7 @@
 
                 <xsl:call-template name="reference-list">
                     <xsl:with-param name="id" select="'referenzNorm'" />
-                    <xsl:with-param name="references" select="akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:referenzNorm" />
+                    <xsl:with-param name="references" select="akn:meta/akn:proprietary/ris:meta/ris:referenzenNorm/ris:referenzNorm" />
                     <xsl:with-param name="format" select="'normenkette'" />
                 </xsl:call-template>
                 <xsl:call-template name="reference-list">

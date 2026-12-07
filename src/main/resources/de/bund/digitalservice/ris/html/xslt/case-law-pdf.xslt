@@ -266,7 +266,7 @@
     </xsl:template>
 
     <xsl:template name="normen-metadata">
-        <xsl:variable name="items" select="akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:referenzNorm" />
+        <xsl:variable name="items" select="akn:meta/akn:proprietary/ris:meta/ris:referenzenNorm/ris:referenzNorm" />
         <xsl:variable name="label">
             <xsl:choose>
                 <xsl:when test="count($items) = 1">Norm</xsl:when>
