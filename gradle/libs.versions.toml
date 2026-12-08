@@ -1,7 +1,7 @@
 [versions]
 jetbrainsAnnotations = "26.1.0"
 log4j = "2.26.1"
-saxon = "12.9"
+saxon = "13.1"
 commonsIo = "2.22.0"
 junit = "6.1.0"
 assertj = "3.27.7"
