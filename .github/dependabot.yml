@@ -1,0 +1,30 @@
+# Please see the documentation for all configuration options:
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 3 # reduce vulnerability to supply chain attacks
+      exclude:
+        - "de.bund.digitalservice:*"
+    groups:
+      all-backend-non-major-dependencies:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 3
+      exclude:
+        - "digitalservicebund/*"
+    groups:
+      all-github-actions-non-major-dependencies:
+        update-types:
+          - minor
+          - patch
