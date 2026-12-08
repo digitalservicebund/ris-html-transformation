@@ -104,13 +104,12 @@ class CaselawPortalCompatibilityTest {
     assertThat(actualHtml).isNotNull();
     assertHtmlEqualsIgnoringWhitespace(expectedHTML, actualHtml);
 
-    SoftAssertions.assertSoftly(
-        softly -> {
-          softly.assertThat(actualHtml).contains("id=\"randnummer-1\"");
-          softly.assertThat(actualHtml).contains("id=\"randnummer-2\"");
-          softly.assertThat(actualHtml).contains("Example Tatbestand/CaseFacts. More background");
-          softly.assertThat(actualHtml).contains("even more background");
-        });
+    SoftAssertions.assertSoftly(softly -> {
+      softly.assertThat(actualHtml).contains("id=\"randnummer-1\"");
+      softly.assertThat(actualHtml).contains("id=\"randnummer-2\"");
+      softly.assertThat(actualHtml).contains("Example Tatbestand/CaseFacts. More background");
+      softly.assertThat(actualHtml).contains("even more background");
+    });
   }
 
   @Test

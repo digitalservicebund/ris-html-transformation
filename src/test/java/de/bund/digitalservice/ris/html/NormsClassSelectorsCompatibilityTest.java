@@ -81,16 +81,15 @@ class NormsClassSelectorsCompatibilityTest {
 
     assertThat(document.select("body"))
         .singleElement()
-        .satisfies(
-            body -> {
-              assertThat(body.hasClass("akn-akomaNtoso")).isTrue();
-              assertThat(body.text())
-                  .contains(
-                      "Notes are output with the preface",
-                      "*T (+++ Textnachweis ab: 05.3.2025 +++)",
-                      "Article text",
-                      "Article note");
-            });
+        .satisfies(body -> {
+          assertThat(body.hasClass("akn-akomaNtoso")).isTrue();
+          assertThat(body.text())
+              .contains(
+                  "Notes are output with the preface",
+                  "*T (+++ Textnachweis ab: 05.3.2025 +++)",
+                  "Article text",
+                  "Article note");
+        });
   }
 
   private Document transform(String fixture) throws IOException {
