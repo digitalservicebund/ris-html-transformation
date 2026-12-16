@@ -95,6 +95,7 @@ class NormsXsltTransformerTest {
     "attachment,   authorialNoteInDocParent.xml, authorialNoteInDoc.html,                           Should transform authorialNotes in attachment body",
     "main,         notes.xml, notes.html,                                                           Should transform notes",
     "main,         image.xml, image.html,                                                           Should transform img tag",
+    "main,         imageRelativePath.xml, imageRelativePath.html,                                   Should transform img tag with a relative path",
     "main,         pdf.xml, pdf.html,                                                               Should transform links with pdf file",
     "main,         noPdfLinks.xml, noPdfLinks.html,                                                 Should not apply any special transformation to non-pdf links",
     "main,         container.xml, container.html,                                                   Should transform container elements in the preface",
