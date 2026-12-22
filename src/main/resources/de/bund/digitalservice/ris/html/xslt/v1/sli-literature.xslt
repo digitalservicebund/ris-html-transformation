@@ -85,7 +85,12 @@
 				<ul>
 					<xsl:for-each select="$verlagsangaben">
 						<xsl:variable name="verlag" select="key('organisation', @refersTo)[1]"/>
-						<li><xsl:value-of select="string-join((normalize-space(.), normalize-space($verlag/ris:ort))[. != ''], ', ')"/></li>
+						<li>
+							<xsl:call-template name="format-verlagsangabe">
+								<xsl:with-param name="verlagsangabe" select="."/>
+								<xsl:with-param name="organisation" select="$verlag"/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>
@@ -98,7 +103,12 @@
 				<ul>
 					<xsl:for-each select="$hochschulschriftenvermerke">
 						<xsl:variable name="hochschule" select="key('organisation', @refersTo)[1]"/>
-						<li><xsl:value-of select="string-join((normalize-space(.), normalize-space($hochschule/ris:jahr))[. != ''], ', ')"/></li>
+						<li>
+							<xsl:call-template name="format-hochschulschriftenvermerk">
+								<xsl:with-param name="vermerk" select="."/>
+								<xsl:with-param name="hochschule" select="$hochschule"/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>
@@ -133,7 +143,12 @@
 				<ul>
 					<xsl:for-each select="$kongressvermerke">
 						<xsl:variable name="kongress" select="key('kongress', @refersTo)[1]"/>
-						<li><xsl:value-of select="string-join((normalize-space(.), $kongress/(ris:jahr, ris:ort, ris:land)/normalize-space())[. != ''], ', ')"/></li>
+						<li>
+							<xsl:call-template name="format-kongressvermerk">
+								<xsl:with-param name="vermerk" select="."/>
+								<xsl:with-param name="kongress" select="$kongress"/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>

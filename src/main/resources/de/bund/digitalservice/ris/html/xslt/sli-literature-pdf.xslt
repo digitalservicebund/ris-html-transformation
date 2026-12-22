@@ -12,6 +12,8 @@
     <xsl:param name="css" as="xs:string" select="''"/>
 
     <xsl:include href="pdf-common.xslt"/>
+    <xsl:include href="references.xslt"/>
+    <xsl:include href="v1/literature-formatters.xslt"/>
 
     <xsl:key name="person" match="ris:personen/ris:person" use="concat('#', @eId)"/>
     <xsl:key name="organisation" match="ris:organisationen/ris:organisation" use="concat('#', @eId)"/>
@@ -181,21 +183,11 @@
         <xsl:variable name="person" select="key('person', @refersTo)[1]"/>
         <xsl:choose>
             <xsl:when test="$person/ris:name">
-                <xsl:call-template name="render-person-name">
+                <xsl:call-template name="format-person-name">
                     <xsl:with-param name="name" select="normalize-space($person/ris:name)"/>
                 </xsl:call-template>
             </xsl:when>
             <xsl:otherwise><xsl:value-of select="normalize-space(.)"/></xsl:otherwise>
-        </xsl:choose>
-    </xsl:template>
-
-    <xsl:template name="render-person-name">
-        <xsl:param name="name" as="xs:string"/>
-        <xsl:choose>
-            <xsl:when test="contains($name, ',')">
-                <xsl:value-of select="normalize-space(concat(substring-after($name, ','), ' ', substring-before($name, ',')))"/>
-            </xsl:when>
-            <xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
         </xsl:choose>
     </xsl:template>
 
@@ -290,25 +282,36 @@
 
     <xsl:template match="ris:verlagsangabe" mode="pdf-metadata-list-item">
         <xsl:variable name="verlag" select="key('organisation', @refersTo)[1]"/>
-        <xsl:value-of select="string-join((normalize-space(.), normalize-space($verlag/ris:ort))[. != ''], ', ')"/>
+        <xsl:call-template name="format-verlagsangabe">
+            <xsl:with-param name="verlagsangabe" select="."/>
+            <xsl:with-param name="organisation" select="$verlag"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template match="ris:hochschulschriftenvermerk" mode="pdf-metadata-list-item">
         <xsl:variable name="hochschule" select="key('organisation', @refersTo)[1]"/>
-        <xsl:value-of select="string-join((normalize-space(.), normalize-space($hochschule/ris:jahr))[. != ''], ', ')"/>
+        <xsl:call-template name="format-hochschulschriftenvermerk">
+            <xsl:with-param name="vermerk" select="."/>
+            <xsl:with-param name="hochschule" select="$hochschule"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template match="ris:kongressvermerk" mode="pdf-metadata-list-item">
         <xsl:variable name="kongress" select="key('kongress', @refersTo)[1]"/>
-        <xsl:value-of select="string-join((normalize-space(.), normalize-space($kongress/ris:jahr), normalize-space($kongress/ris:ort), normalize-space($kongress/ris:land))[. != ''], ', ')"/>
+        <xsl:call-template name="format-kongressvermerk">
+            <xsl:with-param name="vermerk" select="."/>
+            <xsl:with-param name="kongress" select="$kongress"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template match="ris:fundstelleSelbststaendig" mode="pdf-metadata-list-item">
-        <xsl:value-of select="string-join((normalize-space(ris:titel), normalize-space(ris:zitatstelle))[. != ''], ', ')"/>
+        <xsl:call-template name="format-fundstelle-selbststaendig">
+            <xsl:with-param name="fundstelle" select="."/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template match="ris:referenzNorm" mode="pdf-metadata-list-item">
-        <xsl:value-of select="string-join((normalize-space(ris:abkuerzung), normalize-space(ris:einzelnorm/ris:bezeichnung), normalize-space(ris:titel))[. != ''], ' ')"/>
+        <xsl:value-of select="local:format-norm-reference(.)"/>
     </xsl:template>
 
     <xsl:template name="gliederung">

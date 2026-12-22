@@ -48,7 +48,11 @@
 			<template id="fundstelleSelbststaendig">
 				<ul>
 					<xsl:for-each select="$fundstellenSelbststaendig">
-						<li><xsl:value-of select="string-join((ris:titel, ris:zitatstelle)[normalize-space()], ' ')"/></li>
+						<li>
+							<xsl:call-template name="format-fundstelle-selbststaendig">
+								<xsl:with-param name="fundstelle" select="."/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>

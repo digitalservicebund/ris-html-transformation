@@ -53,7 +53,7 @@
     <xsl:function name="local:format-fundstelle" as="xs:string">
         <xsl:param name="fundstelle" as="element()?" />
 
-        <xsl:variable name="periodikum" select="($fundstelle/ris:periodikum/ris:abkuerzung, $fundstelle/ris:periodikum/ris:titel)[1]" />
+        <xsl:variable name="periodikum" select="($fundstelle/ris:periodikum/ris:abkuerzung[normalize-space()], $fundstelle/ris:periodikum/ris:titel[normalize-space()])[1]" />
 
         <xsl:sequence select="local:join-non-empty(($periodikum, $fundstelle/ris:periodikum/ris:untertitel, $fundstelle/ris:zitatstelle), ' ')" />
     </xsl:function>

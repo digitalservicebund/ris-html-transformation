@@ -4,7 +4,8 @@
                 xmlns:xs="http://www.w3.org/2001/XMLSchema"
                 xmlns:akn="http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
                 xmlns:ris="http://rechtsinformationen.bund.de/schema/ris/0.1"
-                exclude-result-prefixes="xs akn ris">
+                xmlns:local="http://rechtsinformationen.bund.de/schema/ris/0.1"
+                exclude-result-prefixes="xs akn ris local">
 
     <xsl:import href="sli-literature-pdf.xslt"/>
 
@@ -68,8 +69,7 @@
     </xsl:template>
 
     <xsl:template match="ris:fundstelle" mode="pdf-metadata-list-item">
-        <xsl:variable name="periodikum" select="(ris:periodikum/ris:abkuerzung[normalize-space()], ris:periodikum/ris:titel[normalize-space()])[1]"/>
-        <xsl:value-of select="string-join((normalize-space($periodikum), normalize-space(ris:periodikum/ris:untertitel), normalize-space(ris:zitatstelle))[. != ''], ' ')"/>
+        <xsl:value-of select="local:format-fundstelle(.)"/>
     </xsl:template>
 
 </xsl:stylesheet>

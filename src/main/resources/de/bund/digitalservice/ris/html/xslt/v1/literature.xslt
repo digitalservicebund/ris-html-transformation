@@ -11,6 +11,7 @@
 	<xsl:strip-space elements="*"/>
 
 	<xsl:include href="../references.xslt"/>
+	<xsl:include href="literature-formatters.xslt"/>
 
 	<!-- ================================================================
 	     Section visibility parameters shared by SLI and ULI, overridden with false() by the PDF stylesheets to hide a section.
@@ -162,14 +163,9 @@
 
 	<!-- Person names come as "Nachname, Vorname" and are rendered as "Vorname Nachname" -->
 	<xsl:template name="render-person-name">
-		<xsl:choose>
-			<xsl:when test="contains(., ',')">
-				<xsl:value-of select="normalize-space(concat(substring-after(., ','), ' ', substring-before(., ',')))"/>
-			</xsl:when>
-			<xsl:otherwise>
-				<xsl:value-of select="normalize-space(.)"/>
-			</xsl:otherwise>
-		</xsl:choose>
+		<xsl:call-template name="format-person-name">
+			<xsl:with-param name="name" select="string(.)"/>
+		</xsl:call-template>
 	</xsl:template>
 
 	<!-- render references as <template> blocks in the html head -->
