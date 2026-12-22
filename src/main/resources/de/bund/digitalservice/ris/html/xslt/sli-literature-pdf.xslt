@@ -345,6 +345,8 @@
         <xsl:if test="$items">
             <xsl:call-template name="metadata-row">
                 <xsl:with-param name="label" select="'Norm:'"/>
+                <xsl:with-param name="label-plural" select="'Normen:'"/>
+                <xsl:with-param name="item-count" select="count($items)"/>
                 <xsl:with-param name="value">
                     <ul>
                         <xsl:for-each select="$items">

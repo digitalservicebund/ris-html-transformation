@@ -8,10 +8,12 @@
     <xsl:template name="metadata-row">
         <xsl:param name="label" as="xs:string"/>
         <xsl:param name="value" as="item()*"/>
+        <xsl:param name="label-plural" as="xs:string" select="$label"/>
+        <xsl:param name="item-count" as="xs:integer" select="1"/>
         <xsl:param name="label-lines" as="xs:string" select="'1'"/>
         <xsl:if test="normalize-space(string-join(for $item in $value return string($item), '')) != ''">
             <div class="label-lines-{$label-lines}">
-                <dt><xsl:value-of select="$label"/></dt>
+                <dt><xsl:value-of select="if ($item-count = 1) then $label else $label-plural"/></dt>
                 <dd><xsl:copy-of select="$value"/></dd>
             </div>
         </xsl:if>

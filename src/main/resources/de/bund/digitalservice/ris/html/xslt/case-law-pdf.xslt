@@ -216,14 +216,10 @@
 
     <xsl:template name="normen-metadata">
         <xsl:variable name="items" select="akn:meta/akn:proprietary/ris:meta/ris:referenzenNorm/ris:referenzNorm" />
-        <xsl:variable name="label">
-            <xsl:choose>
-                <xsl:when test="count($items) = 1">Norm</xsl:when>
-                <xsl:otherwise>Normen</xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
         <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="concat('', $label, ':')"/>
+            <xsl:with-param name="label" select="'Norm:'"/>
+            <xsl:with-param name="label-plural" select="'Normen:'"/>
+            <xsl:with-param name="item-count" select="count($items)"/>
             <xsl:with-param name="value">
                 <xsl:call-template name="normen-value">
                     <xsl:with-param name="items" select="$items" />
