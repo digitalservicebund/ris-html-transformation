@@ -7,7 +7,7 @@
                 xmlns:local="http://rechtsinformationen.bund.de/schema/ris/0.1"
                 exclude-result-prefixes="xs akn ris local">
 
-    <xsl:import href="sli-literature-pdf.xslt"/>
+    <xsl:import href="literature-pdf-common.xslt"/>
 
     <xsl:template match="akn:doc">
         <html lang="de">
