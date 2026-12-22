@@ -68,7 +68,6 @@
     </xsl:template>
 
     <xsl:template name="pdf-head-metadata">
-        <xsl:param name="timestamp" as="xs:string" select="string(current-dateTime())"/>
         <xsl:variable name="author-id" as="xs:string" select="substring-after(akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRauthor/@href, '#')"/>
         <meta name="author">
             <xsl:attribute name="content">
@@ -82,10 +81,10 @@
         </meta>
         <meta name="generator" content="Rechtsinformationen des Bundes"/>
         <meta name="dcterms.created">
-            <xsl:attribute name="content"><xsl:value-of select="$timestamp"/></xsl:attribute>
+            <xsl:attribute name="content"><xsl:value-of select="current-dateTime()"/></xsl:attribute>
         </meta>
         <meta name="dcterms.modified">
-            <xsl:attribute name="content"><xsl:value-of select="$timestamp"/></xsl:attribute>
+            <xsl:attribute name="content"><xsl:value-of select="current-dateTime()"/></xsl:attribute>
         </meta>
     </xsl:template>
 

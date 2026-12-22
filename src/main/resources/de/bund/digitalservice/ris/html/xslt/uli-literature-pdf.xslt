@@ -18,9 +18,7 @@
                         <xsl:with-param name="node" select="$literature-titles[1]"/>
                     </xsl:call-template>
                 </title>
-                <xsl:call-template name="pdf-head-metadata">
-                    <xsl:with-param name="timestamp" select="format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')"/>
-                </xsl:call-template>
+                <xsl:call-template name="pdf-head-metadata"/>
                 <xsl:call-template name="pdf-css">
                     <xsl:with-param name="css" select="$css"/>
                 </xsl:call-template>
