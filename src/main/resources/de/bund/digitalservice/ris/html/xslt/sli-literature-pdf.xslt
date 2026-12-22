@@ -302,22 +302,4 @@
         </xsl:if>
     </xsl:template>
 
-    <xsl:template match="akn:p|akn:div|akn:span|akn:sub|akn:sup" mode="html">
-        <xsl:element name="{local-name()}"><xsl:apply-templates mode="html"/></xsl:element>
-    </xsl:template>
-
-    <xsl:template match="akn:br" mode="html"><br/></xsl:template>
-
-    <xsl:template match="akn:a[@href]" mode="html">
-        <a href="{@href}"><xsl:apply-templates mode="html"/></a>
-    </xsl:template>
-
-    <xsl:template match="akn:inline[@name='em']" mode="html"><em><xsl:apply-templates mode="html"/></em></xsl:template>
-
-    <xsl:template match="akn:inline[@name='strong']" mode="html"><strong><xsl:apply-templates mode="html"/></strong></xsl:template>
-
-    <xsl:template match="*" mode="html"><xsl:apply-templates mode="html"/></xsl:template>
-
-    <xsl:template match="text()" mode="html"><xsl:value-of select="."/></xsl:template>
-
 </xsl:stylesheet>
