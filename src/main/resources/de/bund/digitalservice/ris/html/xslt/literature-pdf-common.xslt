@@ -16,6 +16,7 @@
     <xsl:include href="v1/literature-formatters.xslt"/>
 
     <xsl:key name="person" match="ris:personen/ris:person" use="concat('#', @eId)"/>
+    <xsl:key name="kongress" match="ris:kongresse/ris:kongress" use="concat('#', @eId)"/>
 
     <xsl:variable name="work" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:identification/akn:FRBRWork"/>
     <xsl:variable name="risMeta" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:proprietary/ris:meta"/>
@@ -83,6 +84,15 @@
         </xsl:call-template>
     </xsl:template>
 
+    <xsl:template name="kongressvermerke-metadata">
+        <xsl:variable name="items" select="$risMeta/ris:kongressvermerke/ris:kongressvermerk[normalize-space()]"/>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Kongressvermerk:'"/>
+            <xsl:with-param name="label-plural" select="'Kongressvermerke:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
+    </xsl:template>
+
     <xsl:template name="fundstellen-metadata">
         <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:fundstelleSelbststaendig[(normalize-space(ris:titel) or normalize-space(ris:zitatstelle))]"/>
         <xsl:call-template name="metadata-list-row">
@@ -105,6 +115,14 @@
     <xsl:template match="ris:fundstelleSelbststaendig" mode="pdf-metadata-list-item">
         <xsl:call-template name="format-fundstelle-selbststaendig">
             <xsl:with-param name="fundstelle" select="."/>
+        </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template match="ris:kongressvermerk" mode="pdf-metadata-list-item">
+        <xsl:variable name="kongress" select="key('kongress', @refersTo)[1]"/>
+        <xsl:call-template name="format-kongressvermerk">
+            <xsl:with-param name="vermerk" select="."/>
+            <xsl:with-param name="kongress" select="$kongress"/>
         </xsl:call-template>
     </xsl:template>
 

@@ -39,6 +39,7 @@
                     <xsl:call-template name="mitarbeiter-metadata"/>
                     <xsl:call-template name="urheber-metadata"/>
                     <xsl:call-template name="veroeffentlichungsjahre-metadata"/>
+                    <xsl:call-template name="kongressvermerke-metadata"/>
                     <xsl:call-template name="uli-fundstelle-metadata"/>
                     <xsl:call-template name="fundstellen-metadata"/>
                     <xsl:call-template name="normen-metadata"/>
