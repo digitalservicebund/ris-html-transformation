@@ -11,6 +11,8 @@
 
     <xsl:param name="css" as="xs:string" select="''"/>
 
+    <xsl:include href="pdf-common.xslt"/>
+
     <xsl:key name="person" match="ris:personen/ris:person" use="concat('#', @eId)"/>
     <xsl:key name="organisation" match="ris:organisationen/ris:organisation" use="concat('#', @eId)"/>
     <xsl:key name="kongress" match="ris:kongresse/ris:kongress" use="concat('#', @eId)"/>
@@ -34,20 +36,20 @@
                         <xsl:with-param name="node" select="$titles[1]"/>
                     </xsl:call-template>
                 </title>
-                <xsl:variable name="author-id" as="xs:string" select="substring-after(akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRauthor/@href, '#')"/>
-                <meta name="author" content="{normalize-space(string(akn:meta/akn:references/akn:TLCOrganization[@eId = $author-id]/@showAs))}"/>
-                <meta name="keywords" content="{string-join(akn:meta/akn:classification/akn:keyword/@showAs[normalize-space()], ', ')}"/>
-                <meta name="generator" content="Rechtsinformationen des Bundes"/>
-                <meta name="dcterms.created" content="{format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')}"/>
-                <meta name="dcterms.modified" content="{format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')}"/>
-                <xsl:if test="$css != ''">
-                    <style><xsl:value-of select="$css" disable-output-escaping="yes"/></style>
-                </xsl:if>
+                <xsl:call-template name="pdf-head-metadata">
+                    <xsl:with-param name="timestamp" select="format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')"/>
+                </xsl:call-template>
+                <xsl:call-template name="pdf-css">
+                    <xsl:with-param name="css" select="$css"/>
+                </xsl:call-template>
             </head>
             <body class="literature">
                 <dl class="metadata-pdf">
                     <xsl:call-template name="stand-pdf"/>
-                    <xsl:call-template name="link-portal"/>
+                    <xsl:call-template name="link-portal">
+                        <xsl:with-param name="base-url" select="'https://testphase.rechtsinformationen.bund.de/literaturnachweise/'"/>
+                        <xsl:with-param name="documentnumber" select="normalize-space($work/akn:FRBRalias[@name='dokumentnummer']/@value)"/>
+                    </xsl:call-template>
                 </dl>
 
                 <xsl:call-template name="titles"/>
@@ -76,39 +78,6 @@
                 <xsl:call-template name="fussnoten"/>
             </body>
         </html>
-    </xsl:template>
-
-    <xsl:template name="metadata-row">
-        <xsl:param name="label" as="xs:string"/>
-        <xsl:param name="value" as="item()*"/>
-        <xsl:param name="label-lines" as="xs:string" select="'1'"/>
-        <xsl:if test="normalize-space(string-join(for $item in $value return string($item), '')) != ''">
-            <div class="label-lines-{$label-lines}">
-                <dt><xsl:value-of select="$label"/></dt>
-                <dd><xsl:copy-of select="$value"/></dd>
-            </div>
-        </xsl:if>
-    </xsl:template>
-
-    <xsl:template name="stand-pdf">
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="'Stand PDF:'"/>
-            <xsl:with-param name="value" select="format-dateTime(current-dateTime(), '[D01].[M01].[Y0001], [H01]:[m01] Uhr')"/>
-        </xsl:call-template>
-    </xsl:template>
-
-    <xsl:template name="link-portal">
-        <xsl:variable name="documentnumber" select="$work/akn:FRBRalias[@name='dokumentnummer']/@value"/>
-        <xsl:if test="normalize-space($documentnumber)">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Link Portal:'"/>
-                <xsl:with-param name="value">
-                    <a href="{concat('https://testphase.rechtsinformationen.bund.de/literaturnachweise/', normalize-space($documentnumber))}">
-                        <xsl:value-of select="concat('https://testphase.rechtsinformationen.bund.de/literaturnachweise/', normalize-space($documentnumber))"/>
-                    </a>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
     </xsl:template>
 
     <xsl:template name="titles">

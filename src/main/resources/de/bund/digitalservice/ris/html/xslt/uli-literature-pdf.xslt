@@ -22,20 +22,20 @@
                         <xsl:with-param name="node" select="$titles[1]"/>
                     </xsl:call-template>
                 </title>
-                <xsl:variable name="author-id" as="xs:string" select="substring-after(akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRauthor/@href, '#')"/>
-                <meta name="author" content="{normalize-space(string(akn:meta/akn:references/akn:TLCOrganization[@eId = $author-id]/@showAs))}"/>
-                <meta name="keywords" content="{string-join(akn:meta/akn:classification/akn:keyword/@showAs[normalize-space()], ', ')}"/>
-                <meta name="generator" content="Rechtsinformationen des Bundes"/>
-                <meta name="dcterms.created" content="{format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')}"/>
-                <meta name="dcterms.modified" content="{format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')}"/>
-                <xsl:if test="$css != ''">
-                    <style><xsl:value-of select="$css" disable-output-escaping="yes"/></style>
-                </xsl:if>
+                <xsl:call-template name="pdf-head-metadata">
+                    <xsl:with-param name="timestamp" select="format-dateTime(current-dateTime(), '[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01]')"/>
+                </xsl:call-template>
+                <xsl:call-template name="pdf-css">
+                    <xsl:with-param name="css" select="$css"/>
+                </xsl:call-template>
             </head>
             <body class="literature">
                 <dl class="metadata-pdf">
                     <xsl:call-template name="stand-pdf"/>
-                    <xsl:call-template name="link-portal"/>
+                    <xsl:call-template name="link-portal">
+                        <xsl:with-param name="base-url" select="'https://testphase.rechtsinformationen.bund.de/literaturnachweise/'"/>
+                        <xsl:with-param name="documentnumber" select="normalize-space($work/akn:FRBRalias[@name='dokumentnummer']/@value)"/>
+                    </xsl:call-template>
                 </dl>
 
                 <xsl:call-template name="titles"/>

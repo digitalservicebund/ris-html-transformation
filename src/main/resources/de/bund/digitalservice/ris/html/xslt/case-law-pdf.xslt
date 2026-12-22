@@ -10,56 +10,41 @@
                 xsi:schemaLocation="http://docs.oasis-open.org/legaldocml/ns/akn/3.0 https://docs.oasis-open.org/legaldocml/akn-core/v2.0/cs01/part2-specs/schemas/akomantoso30.xsd">
     <xsl:import href="case-law.xslt"/>
     <xsl:include href="utils.xslt" />
+    <xsl:include href="pdf-common.xslt"/>
 
     <xsl:output method="html" encoding="UTF-8" indent="no" />
 
     <xsl:param name="css" as="xs:string" select="''"/>
 
     <xsl:template match="akn:judgment">
-        <xsl:variable name="author-id" as="xs:string" select="substring-after(akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRauthor/@href, '#')" />
         <html lang="de">
             <head>
                 <meta charset="utf-8" />
                 <title>
                     <xsl:value-of select="normalize-space(akn:header/akn:p/akn:shortTitle)"/>
                 </title>
-                <meta name="author">
-                    <xsl:attribute name="content">
-                        <xsl:value-of select="normalize-space(string(akn:meta/akn:references/akn:TLCOrganization[@eId = $author-id]/@showAs))" />
-                    </xsl:attribute>
-                </meta>
+                <xsl:call-template name="pdf-head-metadata"/>
                 <meta name="description">
                     <xsl:attribute name="content">
                         <xsl:value-of select="normalize-space(string(akn:meta/akn:analysis/akn:otherAnalysis/ris:dokumentarischeKurztexte/ris:titelzeile))" />
                     </xsl:attribute>
-                </meta>
-                <meta name="keywords">
-                    <xsl:attribute name="content">
-                        <xsl:value-of select="string-join(akn:meta/akn:classification/akn:keyword/@showAs, ', ')" />
-                    </xsl:attribute>
-                </meta>
-                <meta name="generator" content="Rechtsinformationen des Bundes" />
-                <meta name="dcterms.created">
-                    <xsl:attribute name="content"><xsl:value-of select="string(current-dateTime())" /></xsl:attribute>
-                </meta>
-                <meta name="dcterms.modified">
-                    <xsl:attribute name="content"><xsl:value-of select="string(current-dateTime())" /></xsl:attribute>
                 </meta>
                 <meta name="ecli">
                     <xsl:attribute name="content">
                         <xsl:value-of select="normalize-space(string(akn:meta/akn:identification/akn:FRBRWork/akn:FRBRalias[@name = 'ecli']/@value))" />
                     </xsl:attribute>
                 </meta>
-                <xsl:if test="$css != ''">
-                    <style>
-                        <xsl:value-of select="$css" disable-output-escaping="yes"/>
-                    </style>
-                </xsl:if>
+                <xsl:call-template name="pdf-css">
+                    <xsl:with-param name="css" select="$css"/>
+                </xsl:call-template>
             </head>
             <body class="case-law">
                 <dl class="metadata-pdf">
                     <xsl:call-template name="stand-pdf" />
-                    <xsl:call-template name="link-portal" />
+                    <xsl:call-template name="link-portal">
+                        <xsl:with-param name="base-url" select="'https://testphase.rechtsinformationen.bund.de/gerichtsentscheidungen/'"/>
+                        <xsl:with-param name="documentnumber" select="string(akn:meta/akn:identification/akn:FRBRWork/akn:FRBRuri/@value)"/>
+                    </xsl:call-template>
                 </dl>
 
                 <xsl:call-template name="titelzeile" />
@@ -87,42 +72,6 @@
                 </div>
             </body>
         </html>
-    </xsl:template>
-
-    <xsl:template name="metadata-row">
-        <xsl:param name="label" as="xs:string" />
-        <xsl:param name="value" as="item()*" />
-        <xsl:param name="label-lines" as="xs:string" select="'1'"/>
-        <xsl:if test="normalize-space(string($value)) != ''">
-            <div>
-                <xsl:attribute name="class">label-lines-<xsl:value-of select="$label-lines" /></xsl:attribute>
-                <dt><xsl:value-of select="$label" /></dt>
-                <dd><xsl:copy-of select="$value" /></dd>
-            </div>
-        </xsl:if>
-    </xsl:template>
-
-    <xsl:template name="stand-pdf">
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="'Stand PDF:'" />
-            <xsl:with-param name="value" select="format-dateTime(current-dateTime(), '[D01].[M01].[Y0001], [H01]:[m01] Uhr')" />
-        </xsl:call-template>
-    </xsl:template>
-
-    <xsl:template name="link-portal">
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="'Link Portal:'" />
-            <xsl:with-param name="value">
-                <a>
-                    <xsl:attribute name="href">
-                        <xsl:text>https://testphase.rechtsinformationen.bund.de/gerichtsentscheidungen/</xsl:text>
-                        <xsl:call-template name="documentnumber-value" />
-                    </xsl:attribute>
-                    <xsl:text>https://testphase.rechtsinformationen.bund.de/gerichtsentscheidungen/</xsl:text>
-                    <xsl:call-template name="documentnumber-value" />
-                </a>
-            </xsl:with-param>
-        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="titelzeile">
@@ -437,10 +386,6 @@
             </xsl:when>
             <xsl:otherwise />
         </xsl:choose>
-    </xsl:template>
-
-    <xsl:template name="documentnumber-value">
-        <xsl:value-of select="akn:meta/akn:identification/akn:FRBRWork/akn:FRBRuri/@value" />
     </xsl:template>
 
     <xsl:template match="akn:authorialNote">
