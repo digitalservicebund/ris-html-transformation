@@ -8,18 +8,15 @@
 
 	<xsl:include href="literature.xslt"/>
 
-	<!-- Titles in order of priority: the first one is the main title, the others are
-	     rendered as additional titles. -->
-	<xsl:variable name="titles" as="node()*" select="(
-		$work/akn:FRBRalias[@name='haupttitel']/@value,
-		$work/akn:FRBRalias[@name='dokumentarischerTitel']/@value,
-		$work/akn:FRBRalias[@name='haupttitelzusatz']/@value)"/>
-
 	<xsl:template match="akn:doc">
 		<html lang="de">
 			<head>
 				<meta charset="utf-8"/>
-				<title><xsl:value-of select="$titles[1]"/></title>
+				<title>
+					<xsl:call-template name="render-title">
+						<xsl:with-param name="node" select="$literature-titles[1]"/>
+					</xsl:call-template>
+				</title>
 				<xsl:call-template name="metadata"/>
 				<xsl:call-template name="references"/>
 			</head>

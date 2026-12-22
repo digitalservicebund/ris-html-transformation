@@ -13,23 +13,13 @@
 	<!-- Kongresse referenced from the Kongressvermerke via refersTo -->
 	<xsl:key name="kongress" match="ris:kongresse/ris:kongress" use="concat('#', @eId)"/>
 
-	<!-- Titles in order of priority: the first one is the main title, the others are
-	     rendered as additional titles. -->
-	<xsl:variable name="titles" as="node()*" select="(
-		$work/akn:FRBRalias[@name='haupttitel']/@value,
-		$work/akn:FRBRalias[@name='dokumentarischerTitel']/@value,
-		$work/akn:FRBRalias[@name='haupttitelzusatz']/@value,
-		//ris:titelkurzformen/ris:titelkurzform,
-		//ris:gesamttitelangaben/ris:gesamttitel,
-		//ris:sonstigerSachtitelListe/ris:sonstigerSachtitel)"/>
-
 	<xsl:template match="akn:doc">
 		<html lang="de">
 			<head>
 				<meta charset="utf-8"/>
 				<title>
 					<xsl:call-template name="render-title">
-						<xsl:with-param name="node" select="$titles[1]"/>
+						<xsl:with-param name="node" select="$literature-titles[1]"/>
 					</xsl:call-template>
 				</title>
 				<xsl:call-template name="metadata"/>

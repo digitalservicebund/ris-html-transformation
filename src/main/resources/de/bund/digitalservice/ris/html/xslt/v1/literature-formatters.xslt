@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                xmlns:akn="http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
                 xmlns:ris="http://rechtsinformationen.bund.de/schema/ris/0.1"
-                exclude-result-prefixes="xs ris">
+                exclude-result-prefixes="xs akn ris">
+
+    <xsl:variable name="literature-titles" as="node()*" select="(
+        $work/akn:FRBRalias[@name='haupttitel']/@value,
+        $work/akn:FRBRalias[@name='dokumentarischerTitel']/@value,
+        $work/akn:FRBRalias[@name='haupttitelzusatz']/@value,
+        $risMeta/ris:titelkurzformen/ris:titelkurzform,
+        $risMeta/ris:gesamttitelangaben/ris:gesamttitel,
+        $risMeta/ris:sonstigerSachtitelListe/ris:sonstigerSachtitel)[normalize-space()]"/>
 
     <xsl:template name="join-literature-parts">
         <xsl:param name="parts" as="xs:string*"/>
@@ -57,6 +66,40 @@
             <xsl:with-param name="parts" select="(normalize-space($fundstelle/ris:titel), normalize-space($fundstelle/ris:zitatstelle))"/>
             <xsl:with-param name="separator" select="' '"/>
         </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template name="titles">
+        <xsl:if test="$literature-titles[1]">
+            <h1 id="title">
+                <xsl:call-template name="render-title">
+                    <xsl:with-param name="node" select="$literature-titles[1]"/>
+                </xsl:call-template>
+            </h1>
+        </xsl:if>
+        <xsl:if test="$literature-titles[position() gt 1]">
+            <section id="zusaetzliche-titel">
+                <h2>Zusätzliche Titel</h2>
+                <xsl:for-each select="$literature-titles[position() gt 1]">
+                    <p>
+                        <xsl:call-template name="render-title">
+                            <xsl:with-param name="node" select="."/>
+                        </xsl:call-template>
+                    </p>
+                </xsl:for-each>
+            </section>
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template name="render-title">
+        <xsl:param name="node" as="node()?"/>
+        <xsl:choose>
+            <xsl:when test="$node[self::ris:gesamttitel]">
+                <xsl:value-of select="string-join(($node/ris:titel, $node/ris:bandbezeichnung)[normalize-space()], ' ')"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="normalize-space(string($node))"/>
+            </xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 
 </xsl:stylesheet>

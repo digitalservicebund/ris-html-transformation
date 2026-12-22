@@ -21,21 +21,13 @@
 
     <xsl:variable name="work" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:identification/akn:FRBRWork"/>
     <xsl:variable name="risMeta" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:proprietary/ris:meta"/>
-    <xsl:variable name="titles" as="node()*" select="(
-        $work/akn:FRBRalias[@name='haupttitel']/@value,
-        $work/akn:FRBRalias[@name='dokumentarischerTitel']/@value,
-        $work/akn:FRBRalias[@name='haupttitelzusatz']/@value,
-        $risMeta/ris:titelkurzformen/ris:titelkurzform,
-        $risMeta/ris:gesamttitelangaben/ris:gesamttitel,
-        $risMeta/ris:sonstigerSachtitelListe/ris:sonstigerSachtitel)[normalize-space()]"/>
-
     <xsl:template match="akn:doc">
         <html lang="de">
             <head>
                 <meta charset="utf-8"/>
                 <title>
                     <xsl:call-template name="render-title">
-                        <xsl:with-param name="node" select="$titles[1]"/>
+                        <xsl:with-param name="node" select="$literature-titles[1]"/>
                     </xsl:call-template>
                 </title>
                 <xsl:call-template name="pdf-head-metadata">
@@ -80,40 +72,6 @@
                 <xsl:call-template name="fussnoten"/>
             </body>
         </html>
-    </xsl:template>
-
-    <xsl:template name="titles">
-        <xsl:if test="$titles[1]">
-            <h1 id="title">
-                <xsl:call-template name="render-title">
-                    <xsl:with-param name="node" select="$titles[1]"/>
-                </xsl:call-template>
-            </h1>
-        </xsl:if>
-        <xsl:if test="$titles[position() gt 1]">
-            <section id="zusaetzliche-titel">
-                <h2>Zusätzliche Titel</h2>
-                <ul>
-                    <xsl:for-each select="$titles[position() gt 1]">
-                        <li>
-                            <xsl:call-template name="render-title">
-                                <xsl:with-param name="node" select="."/>
-                            </xsl:call-template>
-                        </li>
-                    </xsl:for-each>
-                </ul>
-            </section>
-        </xsl:if>
-    </xsl:template>
-
-    <xsl:template name="render-title">
-        <xsl:param name="node" as="node()?"/>
-        <xsl:choose>
-            <xsl:when test="$node[self::ris:gesamttitel]">
-                <xsl:value-of select="string-join(($node/ris:titel, $node/ris:bandbezeichnung)[normalize-space()], ' ')"/>
-            </xsl:when>
-            <xsl:otherwise><xsl:value-of select="normalize-space(string($node))"/></xsl:otherwise>
-        </xsl:choose>
     </xsl:template>
 
     <xsl:template name="ausgabe-metadata">

@@ -24,42 +24,6 @@
 	<xsl:variable name="refs" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences"/>
 	<xsl:variable name="risMeta" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:proprietary/ris:meta"/>
 
-	<!-- render titles -->
-	<xsl:template name="titles">
-		<xsl:if test="$titles[1]">
-			<h1 id="title">
-				<xsl:call-template name="render-title">
-					<xsl:with-param name="node" select="$titles[1]"/>
-				</xsl:call-template>
-			</h1>
-		</xsl:if>
-		<xsl:if test="$titles[2]">
-			<section id="zusaetzliche-titel">
-				<h2>Zusätzliche Titel</h2>
-				<xsl:for-each select="$titles[position() > 1]">
-					<p>
-						<xsl:call-template name="render-title">
-							<xsl:with-param name="node" select="."/>
-						</xsl:call-template>
-					</p>
-				</xsl:for-each>
-			</section>
-		</xsl:if>
-	</xsl:template>
-
-	<!-- Gesamttitel are rendered as "Titel Bandbezeichnung", all other titles as they come. -->
-	<xsl:template name="render-title">
-		<xsl:param name="node"/>
-		<xsl:choose>
-			<xsl:when test="$node[self::ris:gesamttitel]">
-				<xsl:value-of select="string-join(($node/ris:titel, $node/ris:bandbezeichnung)[normalize-space()], ' ')"/>
-			</xsl:when>
-			<xsl:otherwise>
-				<xsl:value-of select="$node"/>
-			</xsl:otherwise>
-		</xsl:choose>
-	</xsl:template>
-
 	<!-- render gliederung (outline) as a section, one li per non-blank gliederungseintrag -->
 	<xsl:template name="gliederung">
 		<xsl:variable name="eintraege" select="$risMeta/ris:gliederung/ris:gliederungseintrag[normalize-space()]"/>

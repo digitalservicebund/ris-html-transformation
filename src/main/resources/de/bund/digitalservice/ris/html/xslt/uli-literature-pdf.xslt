@@ -9,18 +9,13 @@
 
     <xsl:import href="sli-literature-pdf.xslt"/>
 
-    <xsl:variable name="titles" as="node()*" select="(
-        $work/akn:FRBRalias[@name='haupttitel']/@value,
-        $work/akn:FRBRalias[@name='dokumentarischerTitel']/@value,
-        $work/akn:FRBRalias[@name='haupttitelzusatz']/@value)[normalize-space()]"/>
-
     <xsl:template match="akn:doc">
         <html lang="de">
             <head>
                 <meta charset="utf-8"/>
                 <title>
                     <xsl:call-template name="render-title">
-                        <xsl:with-param name="node" select="$titles[1]"/>
+                        <xsl:with-param name="node" select="$literature-titles[1]"/>
                     </xsl:call-template>
                 </title>
                 <xsl:call-template name="pdf-head-metadata">
