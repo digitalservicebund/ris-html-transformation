@@ -19,6 +19,32 @@
         </xsl:if>
     </xsl:template>
 
+    <xsl:template name="metadata-list-row">
+        <xsl:param name="label" as="xs:string"/>
+        <xsl:param name="label-plural" as="xs:string" select="$label"/>
+        <xsl:param name="items" as="node()*"/>
+        <xsl:param name="label-lines" as="xs:string" select="'1'"/>
+        <xsl:if test="$items">
+            <xsl:call-template name="metadata-row">
+                <xsl:with-param name="label" select="$label"/>
+                <xsl:with-param name="label-plural" select="$label-plural"/>
+                <xsl:with-param name="item-count" select="count($items)"/>
+                <xsl:with-param name="label-lines" select="$label-lines"/>
+                <xsl:with-param name="value">
+                    <ul>
+                        <xsl:for-each select="$items">
+                            <li><xsl:apply-templates select="." mode="pdf-metadata-list-item"/></li>
+                        </xsl:for-each>
+                    </ul>
+                </xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template match="node()|@*" mode="pdf-metadata-list-item">
+        <xsl:value-of select="normalize-space(string(.))"/>
+    </xsl:template>
+
     <xsl:template name="stand-pdf">
         <xsl:call-template name="metadata-row">
             <xsl:with-param name="label" select="'Stand PDF:'"/>

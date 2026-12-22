@@ -112,9 +112,10 @@
     </xsl:template>
 
     <xsl:template name="aktenzeichen-metadata">
-        <xsl:call-template name="metadata-row">
+        <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Aktenzeichen:'" />
-            <xsl:with-param name="value"><xsl:call-template name="aktenzeichen-value" /></xsl:with-param>
+            <xsl:with-param name="label-plural" select="'Aktenzeichen:'"/>
+            <xsl:with-param name="items" select="akn:meta/akn:identification/akn:FRBRWork/akn:FRBRalias[@name='aktenzeichen' and normalize-space(@value) != '']/@value"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -134,19 +135,10 @@
 
     <xsl:template name="streitjahre-metadata">
         <xsl:variable name="items" select="akn:meta/akn:proprietary/ris:meta/ris:streitjahre/ris:streitjahr" />
-        <xsl:variable name="label">
-            <xsl:choose>
-                <xsl:when test="count($items) = 1">Streitjahr</xsl:when>
-                <xsl:otherwise>Streitjahre</xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="concat('', $label, ':')" />
-            <xsl:with-param name="value">
-                <xsl:call-template name="streitjahre-value">
-                    <xsl:with-param name="items" select="$items" />
-                </xsl:call-template>
-            </xsl:with-param>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Streitjahr:'"/>
+            <xsl:with-param name="label-plural" select="'Streitjahre:'"/>
+            <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -159,89 +151,49 @@
 
     <xsl:template name="vorgehende-entscheidungen-metadata">
         <xsl:variable name="items" select="akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:vorgehendeEntscheidung" />
-        <xsl:variable name="label">
-            <xsl:choose>
-                <xsl:when test="count($items) = 1">Vorgehende Entscheidung</xsl:when>
-                <xsl:otherwise>Vorgehende Entscheidungen</xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="concat('', $label, ':')" />
-            <xsl:with-param name="label-lines">2</xsl:with-param>
-            <xsl:with-param name="value">
-                <xsl:call-template name="vorgehende-entscheidungen-value">
-                    <xsl:with-param name="items" select="$items" />
-                </xsl:call-template>
-            </xsl:with-param>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Vorgehende Entscheidung:'"/>
+            <xsl:with-param name="label-plural" select="'Vorgehende Entscheidungen:'"/>
+            <xsl:with-param name="label-lines" select="'2'"/>
+            <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="nachgehende-entscheidungen-metadata">
         <xsl:variable name="items" select="akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:nachgehendeEntscheidung[@art='nachgehend']" />
-        <xsl:variable name="label">
-            <xsl:choose>
-                <xsl:when test="count($items) = 1">Nachgehende Entscheidung</xsl:when>
-                <xsl:otherwise>Nachgehende Entscheidungen</xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="concat('', $label, ':')" />
-            <xsl:with-param name="label-lines">2</xsl:with-param>
-            <xsl:with-param name="value">
-                <xsl:call-template name="nachgehende-entscheidungen-value">
-                    <xsl:with-param name="items" select="$items" />
-                </xsl:call-template>
-            </xsl:with-param>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Nachgehende Entscheidung:'"/>
+            <xsl:with-param name="label-plural" select="'Nachgehende Entscheidungen:'"/>
+            <xsl:with-param name="label-lines" select="'2'"/>
+            <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="nachgehende-entscheidungen-anhaengig-metadata">
         <xsl:variable name="items" select="akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:nachgehendeEntscheidung[@art='anhängig']" />
-        <xsl:variable name="label">
-            <xsl:choose>
-                <xsl:when test="count($items) = 1">Nachgehende Entscheidung (anhängig)</xsl:when>
-                <xsl:otherwise>Nachgehende Entscheidungen (anhängig)</xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
-        <xsl:call-template name="metadata-row">
-            <xsl:with-param name="label" select="concat('', $label, ':')" />
-            <xsl:with-param name="label-lines">2</xsl:with-param>
-            <xsl:with-param name="value">
-                <xsl:call-template name="nachgehende-entscheidungen-anhaengig-value">
-                    <xsl:with-param name="items" select="$items" />
-                </xsl:call-template>
-            </xsl:with-param>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Nachgehende Entscheidung (anhängig):'"/>
+            <xsl:with-param name="label-plural" select="'Nachgehende Entscheidungen (anhängig):'"/>
+            <xsl:with-param name="label-lines" select="'2'"/>
+            <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="normen-metadata">
         <xsl:variable name="items" select="akn:meta/akn:proprietary/ris:meta/ris:referenzenNorm/ris:referenzNorm" />
-        <xsl:call-template name="metadata-row">
+        <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Norm:'"/>
             <xsl:with-param name="label-plural" select="'Normen:'"/>
-            <xsl:with-param name="item-count" select="count($items)"/>
-            <xsl:with-param name="value">
-                <xsl:call-template name="normen-value">
-                    <xsl:with-param name="items" select="$items" />
-                </xsl:call-template>
-            </xsl:with-param>
+            <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
 
-    <xsl:template name="aktenzeichen-value">
-        <xsl:variable name="items" select="akn:meta/akn:identification/akn:FRBRWork/akn:FRBRalias[@name='aktenzeichen' and normalize-space(@value) != '']" />
-        <xsl:choose>
-            <xsl:when test="$items">
-                <ul>
-                    <xsl:for-each select="$items">
-                        <li>
-                            <xsl:value-of select="normalize-space(@value)" />
-                        </li>
-                    </xsl:for-each>
-                </ul>
-            </xsl:when>
-            <xsl:otherwise />
-        </xsl:choose>
+    <xsl:template match="ris:vorgehendeEntscheidung|ris:nachgehendeEntscheidung" mode="pdf-metadata-list-item">
+        <xsl:sequence select="local:format-rechtsprechung-reference(.)"/>
+    </xsl:template>
+
+    <xsl:template match="ris:referenzNorm" mode="pdf-metadata-list-item">
+        <xsl:sequence select="local:format-norm-reference(.)"/>
     </xsl:template>
 
     <xsl:template name="dokumenttyp-value">
@@ -294,91 +246,11 @@
         </xsl:choose>
     </xsl:template>
 
-    <xsl:template name="streitjahre-value">
-        <xsl:param name="items" />
-        <xsl:choose>
-            <xsl:when test="$items">
-                <ul>
-                    <xsl:for-each select="$items">
-                        <li>
-                            <xsl:value-of select="." />
-                        </li>
-                    </xsl:for-each>
-                </ul>
-            </xsl:when>
-            <xsl:otherwise />
-        </xsl:choose>
-    </xsl:template>
-
     <xsl:template name="vorabdokument-value">
         <xsl:variable name="value" select="akn:meta/akn:proprietary/ris:meta/ris:vorabdokument" />
         <xsl:choose>
             <xsl:when test="$value != ''">
                 <xsl:value-of select="$value" />
-            </xsl:when>
-            <xsl:otherwise />
-        </xsl:choose>
-    </xsl:template>
-
-    <xsl:template name="vorgehende-entscheidungen-value">
-        <xsl:param name="items" />
-        <xsl:choose>
-            <xsl:when test="$items">
-                <ul>
-                    <xsl:for-each select="$items">
-                        <li>
-                            <xsl:sequence select="local:format-rechtsprechung-reference(.)" />
-                        </li>
-                    </xsl:for-each>
-                </ul>
-            </xsl:when>
-            <xsl:otherwise />
-        </xsl:choose>
-    </xsl:template>
-
-    <xsl:template name="nachgehende-entscheidungen-value">
-        <xsl:param name="items" />
-        <xsl:choose>
-            <xsl:when test="$items">
-                <ul>
-                    <xsl:for-each select="$items">
-                        <li>
-                            <xsl:sequence select="local:format-rechtsprechung-reference(.)" />
-                        </li>
-                    </xsl:for-each>
-                </ul>
-            </xsl:when>
-            <xsl:otherwise />
-        </xsl:choose>
-    </xsl:template>
-
-    <xsl:template name="nachgehende-entscheidungen-anhaengig-value">
-        <xsl:param name="items" />
-        <xsl:choose>
-            <xsl:when test="$items">
-                <ul>
-                    <xsl:for-each select="$items">
-                        <li>
-                            <xsl:sequence select="local:format-rechtsprechung-reference(.)" />
-                        </li>
-                    </xsl:for-each>
-                </ul>
-            </xsl:when>
-            <xsl:otherwise />
-        </xsl:choose>
-    </xsl:template>
-
-    <xsl:template name="normen-value">
-        <xsl:param name="items" />
-        <xsl:choose>
-            <xsl:when test="$items">
-                <ul>
-                    <xsl:for-each select="$items">
-                        <li>
-                            <xsl:sequence select="local:format-norm-reference(.)" />
-                        </li>
-                    </xsl:for-each>
-                </ul>
             </xsl:when>
             <xsl:otherwise />
         </xsl:choose>

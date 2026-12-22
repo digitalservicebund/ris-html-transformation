@@ -59,22 +59,17 @@
 
     <xsl:template name="uli-fundstelle-metadata">
         <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:fundstelle[(normalize-space(ris:periodikum/ris:abkuerzung) or normalize-space(ris:periodikum/ris:titel) or normalize-space(ris:zitatstelle))]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Fundstelle in unselbstständiger Literatur:'"/>
-                <xsl:with-param name="label-lines" select="'2'"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <xsl:variable name="periodikum" select="(ris:periodikum/ris:abkuerzung[normalize-space()], ris:periodikum/ris:titel[normalize-space()])[1]"/>
-                            <li>
-                                <xsl:value-of select="string-join((normalize-space($periodikum), normalize-space(ris:periodikum/ris:untertitel), normalize-space(ris:zitatstelle))[. != ''], ' ')"/>
-                            </li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Fundstelle in unselbstständiger Literatur:'"/>
+            <xsl:with-param name="label-plural" select="'Fundstellen in unselbstständiger Literatur:'"/>
+            <xsl:with-param name="label-lines" select="'2'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template match="ris:fundstelle" mode="pdf-metadata-list-item">
+        <xsl:variable name="periodikum" select="(ris:periodikum/ris:abkuerzung[normalize-space()], ris:periodikum/ris:titel[normalize-space()])[1]"/>
+        <xsl:value-of select="string-join((normalize-space($periodikum), normalize-space(ris:periodikum/ris:untertitel), normalize-space(ris:zitatstelle))[. != ''], ' ')"/>
     </xsl:template>
 
 </xsl:stylesheet>

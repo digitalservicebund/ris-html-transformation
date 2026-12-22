@@ -123,14 +123,11 @@
 
     <xsl:template name="dokumenttyp-metadata">
         <xsl:variable name="items" select="$risMeta/ris:dokumenttypen/ris:dokumenttyp[normalize-space()]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Dokumenttyp:'"/>
-                <xsl:with-param name="value">
-                    <ul><xsl:for-each select="$items"><li><xsl:value-of select="normalize-space(.)"/></li></xsl:for-each></ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Dokumenttyp:'"/>
+            <xsl:with-param name="label-plural" select="'Dokumenttypen:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="verfasser-metadata">
@@ -164,35 +161,32 @@
     <xsl:template name="herausgeber-personen-metadata">
         <xsl:call-template name="person-role-metadata">
             <xsl:with-param name="label" select="'Herausgeber (Person):'"/>
+            <xsl:with-param name="label-plural" select="'Herausgeber (Personen):'"/>
             <xsl:with-param name="items" select="$risMeta/ris:herausgeberPersonen/ris:herausgeberPerson[normalize-space()]"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="person-role-metadata">
         <xsl:param name="label" as="xs:string"/>
+        <xsl:param name="label-plural" as="xs:string" select="$label"/>
         <xsl:param name="items" as="element()*"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="$label"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <xsl:variable name="person" select="key('person', @refersTo)[1]"/>
-                            <li>
-                                <xsl:choose>
-                                    <xsl:when test="$person/ris:name">
-                                        <xsl:call-template name="render-person-name">
-                                            <xsl:with-param name="name" select="normalize-space($person/ris:name)"/>
-                                        </xsl:call-template>
-                                    </xsl:when>
-                                    <xsl:otherwise><xsl:value-of select="normalize-space(.)"/></xsl:otherwise>
-                                </xsl:choose>
-                            </li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="$label"/>
+            <xsl:with-param name="label-plural" select="$label-plural"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template match="ris:verfasser|ris:bearbeiter|ris:mitarbeiter|ris:begruender|ris:herausgeberPerson" mode="pdf-metadata-list-item">
+        <xsl:variable name="person" select="key('person', @refersTo)[1]"/>
+        <xsl:choose>
+            <xsl:when test="$person/ris:name">
+                <xsl:call-template name="render-person-name">
+                    <xsl:with-param name="name" select="normalize-space($person/ris:name)"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="normalize-space(.)"/></xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 
     <xsl:template name="render-person-name">
@@ -206,156 +200,115 @@
     </xsl:template>
 
     <xsl:template name="herausgeber-institutionen-metadata">
-        <xsl:call-template name="organisation-role-metadata">
+        <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Herausgeber (Institution):'"/>
+            <xsl:with-param name="label-plural" select="'Herausgeber (Institutionen):'"/>
             <xsl:with-param name="items" select="$risMeta/ris:herausgeberInstitutionen/ris:herausgeberInstitution[normalize-space()]"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="urheber-metadata">
-        <xsl:call-template name="organisation-role-metadata">
+        <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Urheber:'"/>
+            <xsl:with-param name="label-plural" select="'Urheber:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:urheberListe/ris:urheber[normalize-space()]"/>
         </xsl:call-template>
     </xsl:template>
 
-    <xsl:template name="organisation-role-metadata">
-        <xsl:param name="label" as="xs:string"/>
-        <xsl:param name="items" as="element()*"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="$label"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <li><xsl:value-of select="normalize-space(.)"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
-    </xsl:template>
-
     <xsl:template name="verlagsangaben-metadata">
         <xsl:variable name="items" select="$risMeta/ris:verlagsangaben/ris:verlagsangabe[normalize-space()]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Verlagsangaben:'"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <xsl:variable name="verlag" select="key('organisation', @refersTo)[1]"/>
-                            <li><xsl:value-of select="string-join((normalize-space(.), normalize-space($verlag/ris:ort))[. != ''], ', ')"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Verlagsangabe:'"/>
+            <xsl:with-param name="label-plural" select="'Verlagsangaben:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="veroeffentlichungsjahre-metadata">
         <xsl:variable name="items" select="$risMeta/ris:veroeffentlichungsJahre/ris:veroeffentlichungsJahr[normalize-space()]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Veröffentlichungsjahr:'"/>
-                <xsl:with-param name="value">
-                    <ul><xsl:for-each select="$items"><li><xsl:value-of select="normalize-space(.)"/></li></xsl:for-each></ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Veröffentlichungsjahr:'"/>
+            <xsl:with-param name="label-plural" select="'Veröffentlichungsjahre:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="hochschulschriftenvermerke-metadata">
         <xsl:variable name="items" select="$risMeta/ris:hochschulschriftenvermerke/ris:hochschulschriftenvermerk[normalize-space()]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Hochschulschriftenvermerk:'"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <xsl:variable name="hochschule" select="key('organisation', @refersTo)[1]"/>
-                            <li><xsl:value-of select="string-join((normalize-space(.), normalize-space($hochschule/ris:jahr))[. != ''], ', ')"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Hochschulschriftenvermerk:'"/>
+            <xsl:with-param name="label-plural" select="'Hochschulschriftenvermerke:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="bestellnummern-metadata">
-        <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRalias[normalize-space(@value)]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Internationale Standardnummern (ISBN/ISSN):'"/>
-                <xsl:with-param name="value">
-                    <ul><xsl:for-each select="$items"><li><xsl:value-of select="normalize-space(@value)"/></li></xsl:for-each></ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRalias[normalize-space(@value)]/@value"/>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Internationale Standardnummer (ISBN/ISSN):'"/>
+            <xsl:with-param name="label-plural" select="'Internationale Standardnummern (ISBN/ISSN):'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="teilbaende-metadata">
         <xsl:variable name="items" select="$risMeta/ris:teilbaende/ris:teilband[normalize-space()]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Teilband:'"/>
-                <xsl:with-param name="value">
-                    <ul><xsl:for-each select="$items"><li><xsl:value-of select="normalize-space(.)"/></li></xsl:for-each></ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Teilband:'"/>
+            <xsl:with-param name="label-plural" select="'Teilbände:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="kongressvermerke-metadata">
         <xsl:variable name="items" select="$risMeta/ris:kongressvermerke/ris:kongressvermerk[normalize-space()]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Kongressvermerk:'"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <xsl:variable name="kongress" select="key('kongress', @refersTo)[1]"/>
-                            <li><xsl:value-of select="string-join((normalize-space(.), normalize-space($kongress/ris:jahr), normalize-space($kongress/ris:ort), normalize-space($kongress/ris:land))[. != ''], ', ')"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Kongressvermerk:'"/>
+            <xsl:with-param name="label-plural" select="'Kongressvermerke:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="fundstellen-metadata">
         <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:fundstelleSelbststaendig[(normalize-space(ris:titel) or normalize-space(ris:zitatstelle))]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Fundstelle in selbstständiger Literatur:'"/>
-                <xsl:with-param name="label-lines" select="'2'"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <li><xsl:value-of select="string-join((normalize-space(ris:titel), normalize-space(ris:zitatstelle))[. != ''], ', ')"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Fundstelle in selbstständiger Literatur:'"/>
+            <xsl:with-param name="label-plural" select="'Fundstellen in selbstständiger Literatur:'"/>
+            <xsl:with-param name="label-lines" select="'2'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="normen-metadata">
         <xsl:variable name="items" select="$risMeta/ris:referenzenNorm/ris:referenzNorm[normalize-space(ris:abkuerzung) or normalize-space(ris:einzelnorm/ris:bezeichnung) or normalize-space(ris:titel)]"/>
-        <xsl:if test="$items">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="'Norm:'"/>
-                <xsl:with-param name="label-plural" select="'Normen:'"/>
-                <xsl:with-param name="item-count" select="count($items)"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <li><xsl:value-of select="string-join((normalize-space(ris:abkuerzung), normalize-space(ris:einzelnorm/ris:bezeichnung), normalize-space(ris:titel))[. != ''], ' ')"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:call-template name="metadata-list-row">
+            <xsl:with-param name="label" select="'Norm:'"/>
+            <xsl:with-param name="label-plural" select="'Normen:'"/>
+            <xsl:with-param name="items" select="$items"/>
+        </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template match="ris:verlagsangabe" mode="pdf-metadata-list-item">
+        <xsl:variable name="verlag" select="key('organisation', @refersTo)[1]"/>
+        <xsl:value-of select="string-join((normalize-space(.), normalize-space($verlag/ris:ort))[. != ''], ', ')"/>
+    </xsl:template>
+
+    <xsl:template match="ris:hochschulschriftenvermerk" mode="pdf-metadata-list-item">
+        <xsl:variable name="hochschule" select="key('organisation', @refersTo)[1]"/>
+        <xsl:value-of select="string-join((normalize-space(.), normalize-space($hochschule/ris:jahr))[. != ''], ', ')"/>
+    </xsl:template>
+
+    <xsl:template match="ris:kongressvermerk" mode="pdf-metadata-list-item">
+        <xsl:variable name="kongress" select="key('kongress', @refersTo)[1]"/>
+        <xsl:value-of select="string-join((normalize-space(.), normalize-space($kongress/ris:jahr), normalize-space($kongress/ris:ort), normalize-space($kongress/ris:land))[. != ''], ', ')"/>
+    </xsl:template>
+
+    <xsl:template match="ris:fundstelleSelbststaendig" mode="pdf-metadata-list-item">
+        <xsl:value-of select="string-join((normalize-space(ris:titel), normalize-space(ris:zitatstelle))[. != ''], ', ')"/>
+    </xsl:template>
+
+    <xsl:template match="ris:referenzNorm" mode="pdf-metadata-list-item">
+        <xsl:value-of select="string-join((normalize-space(ris:abkuerzung), normalize-space(ris:einzelnorm/ris:bezeichnung), normalize-space(ris:titel))[. != ''], ' ')"/>
     </xsl:template>
 
     <xsl:template name="gliederung">
