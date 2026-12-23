@@ -54,9 +54,11 @@
                         </xsl:for-each>
                     </xsl:when>
                     <xsl:when test="$item-layout = 'chips'">
-                        <xsl:for-each select="$formatted-items/items/item">
-                            <span class="metadata-chip"><xsl:copy-of select="node()"/></span>
-                        </xsl:for-each>
+                        <span class="metadata-chip-list">
+                            <xsl:for-each select="$formatted-items/items/item">
+                                <span class="metadata-chip"><xsl:copy-of select="node()"/></span>
+                            </xsl:for-each>
+                        </span>
                     </xsl:when>
                     <xsl:otherwise>
                         <xsl:message terminate="yes">Unsupported metadata item layout: <xsl:value-of select="$item-layout"/></xsl:message>

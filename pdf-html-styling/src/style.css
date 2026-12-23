@@ -160,7 +160,20 @@ dl.metadata {
     }
 }
 
-/* Place a box around each metadata element, while keeping the text-baseline the same as the label */
+/* Place a box around each metadata element, while keeping the label and texts at the same spot where they would be
+   without the box */
+
+dl.metadata .metadata-chip-list {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 2px;
+    row-gap: 4px;
+    vertical-align: baseline;
+    line-height: normal;
+    margin-inline-start: -4px;
+}
+
 dl.metadata .metadata-chip {
     @apply border border-solid border-gray-300 px-4;
     display: inline-block;
@@ -168,10 +181,11 @@ dl.metadata .metadata-chip {
     vertical-align: baseline;
     line-height: normal;
     border-top-color: transparent;
+    border-bottom-color: transparent;
     padding-block-start: 0;
-    padding-block-end: 2px;
-    margin-inline-end: 0.25rem;
-    margin-block-end: 0.25rem;
+    padding-block-end: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
 
     &::before {
         @apply border border-solid border-gray-300;
@@ -181,6 +195,16 @@ dl.metadata .metadata-chip {
         inset-inline: -1px;
         height: 3px;
         border-bottom: 0;
+    }
+
+    &::after {
+        @apply border border-solid border-gray-300;
+        content: "";
+        position: absolute;
+        inset-block-end: -2px;
+        inset-inline: -1px;
+        height: 3px;
+        border-top: 0;
     }
 }
 
