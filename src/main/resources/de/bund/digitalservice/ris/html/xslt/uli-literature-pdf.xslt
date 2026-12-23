@@ -10,6 +10,14 @@
     <xsl:import href="literature-pdf-common.xslt"/>
 
     <xsl:template match="akn:doc">
+        <xsl:call-template name="render-uli-pdf"/>
+    </xsl:template>
+
+    <xsl:template match="akn:doc" mode="render-uli-pdf">
+        <xsl:call-template name="render-uli-pdf"/>
+    </xsl:template>
+
+    <xsl:template name="render-uli-pdf">
         <html lang="de">
             <head>
                 <meta charset="utf-8"/>

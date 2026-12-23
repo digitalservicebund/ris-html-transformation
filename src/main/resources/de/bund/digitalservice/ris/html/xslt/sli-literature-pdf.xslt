@@ -9,6 +9,14 @@
     <xsl:key name="organisation" match="ris:organisationen/ris:organisation" use="concat('#', @eId)"/>
 
     <xsl:template match="akn:doc">
+        <xsl:call-template name="render-sli-pdf"/>
+    </xsl:template>
+
+    <xsl:template match="akn:doc" mode="render-sli-pdf">
+        <xsl:call-template name="render-sli-pdf"/>
+    </xsl:template>
+
+    <xsl:template name="render-sli-pdf">
         <html lang="de">
             <head>
                 <meta charset="utf-8"/>
