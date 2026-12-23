@@ -24,19 +24,25 @@
         <xsl:param name="label-plural" as="xs:string" select="$label"/>
         <xsl:param name="items" as="node()*"/>
         <xsl:param name="label-lines" as="xs:string" select="'1'"/>
-        <xsl:if test="$items">
+        <xsl:variable name="formatted-items">
+            <ul>
+                <xsl:for-each select="$items">
+                    <xsl:variable name="item">
+                        <xsl:apply-templates select="." mode="pdf-metadata-list-item"/>
+                    </xsl:variable>
+                    <xsl:if test="normalize-space(string($item))">
+                        <li><xsl:copy-of select="$item/node()"/></li>
+                    </xsl:if>
+                </xsl:for-each>
+            </ul>
+        </xsl:variable>
+        <xsl:if test="$formatted-items/ul/li">
             <xsl:call-template name="metadata-row">
                 <xsl:with-param name="label" select="$label"/>
                 <xsl:with-param name="label-plural" select="$label-plural"/>
-                <xsl:with-param name="item-count" select="count($items)"/>
+                <xsl:with-param name="item-count" select="count($formatted-items/ul/li)"/>
                 <xsl:with-param name="label-lines" select="$label-lines"/>
-                <xsl:with-param name="value">
-                    <ul>
-                        <xsl:for-each select="$items">
-                            <li><xsl:apply-templates select="." mode="pdf-metadata-list-item"/></li>
-                        </xsl:for-each>
-                    </ul>
-                </xsl:with-param>
+                <xsl:with-param name="value" select="$formatted-items/ul"/>
             </xsl:call-template>
         </xsl:if>
     </xsl:template>

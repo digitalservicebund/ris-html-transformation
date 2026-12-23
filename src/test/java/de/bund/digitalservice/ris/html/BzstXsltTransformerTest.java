@@ -109,8 +109,8 @@ class BzstXsltTransformerTest {
   @Test
   void rendersNormenkette() {
     assertThat(doc.select("template#referenzNormen li").eachText())
-        .anyMatch(t -> t.contains("AStG § 1 Abs 1"))
-        .anyMatch(t -> t.contains("EStG § 15 Abs 1"));
+        .anyMatch(t -> t.contains("AStG, § 1 Abs 1"))
+        .anyMatch(t -> t.contains("EStG, § 15 Abs 1"));
   }
 
   @Test

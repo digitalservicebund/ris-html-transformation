@@ -93,36 +93,14 @@
         <xsl:sequence select="local:join-non-empty(($base, $fassungsdatum, $ausserkrafttreten), ', ')" />
     </xsl:function>
 
-    <!-- Formats one einzelnorm as "<abkuerzung> <bezeichnung>, vom <fassungsdatum>,
-         <gesetzeskraftTyp> <geltungsbereich>", leaving out whichever of these values is missing. -->
-    <xsl:function name="local:format-einzelnorm" as="xs:string">
-        <xsl:param name="abkuerzung" as="xs:string?" />
-        <xsl:param name="einzelnorm" as="element()" />
-
-        <xsl:variable name="bezeichnungMitAbkuerzung" select="local:join-non-empty(($abkuerzung, $einzelnorm/ris:bezeichnung), ' ')" />
-        <xsl:variable name="datum" select="if ($einzelnorm/ris:fassungsdatum) then concat('vom ', local:format-date-long($einzelnorm/ris:fassungsdatum)) else ''" />
-        <xsl:variable name="gesetzeskraft" select="local:join-non-empty(($einzelnorm/ris:gesetzeskraft/ris:gesetzeskraftTyp, $einzelnorm/ris:gesetzeskraft/ris:geltungsbereich), ' ')" />
-
-        <xsl:sequence select="local:join-non-empty(($bezeichnungMitAbkuerzung, $datum, $gesetzeskraft), ', ')" />
-    </xsl:function>
-
-    <!-- Formats a referenzNorm reference as a Normenkette: the abkuerzung (with its titel appended
-         when present) combined with each einzelnorm's details via local:format-einzelnorm, joined by
-         ', '. When there are no einzelnorm children, just the abkuerzung/titel is used. Missing
-         values are left out without leaving stray separators behind. -->
+    <!-- Formats a norm reference as its abbreviation and first single norm designation. -->
     <xsl:function name="local:format-norm-reference" as="xs:string">
         <xsl:param name="reference" as="element()" />
 
-        <xsl:variable name="abkuerzung" select="$reference/ris:abkuerzung" />
-        <xsl:variable name="abkuerzungMitTitel" select="local:join-non-empty(($abkuerzung, $reference/ris:titel), ', ')" />
-        <xsl:variable name="einzelnormen" select="$reference/ris:einzelnorm" />
-
         <xsl:sequence select="
-            if (empty($einzelnormen))
-            then $abkuerzungMitTitel
-            else local:join-non-empty(
-                for $einzelnorm in $einzelnormen return local:format-einzelnorm($abkuerzungMitTitel, $einzelnorm),
-                ', ')" />
+            if (normalize-space($reference/ris:abkuerzung))
+            then local:join-non-empty(($reference/ris:abkuerzung, $reference/ris:einzelnorm[1]/ris:bezeichnung), ', ')
+            else ''" />
     </xsl:function>
 
     <!-- Builds a template block (identified by $id) containing one ul of the given references, with

@@ -108,9 +108,7 @@ class CaselawPdfXsltTransformerTest {
     assertThat(norms.select("li")).hasSize(10);
     assertThat(norms.text())
         .contains(
-            "PatG, Patentgesetz § 47 Abs 1 S 1",
-            "EAPatV, Verordnung über die elektronische Aktenführung bei dem Deutschen Patent- und Markenamt, dem Patentgericht und dem Bundesgerichtshof § 2",
-            "ZPO, Zivilprozessordnung § 315 Abs 1");
+            "PatG, § 47 Abs 1 S 1", "EAPatV, § 2", "ZPO, § 315 Abs 1");
   }
 
   @Test
@@ -139,7 +137,7 @@ class CaselawPdfXsltTransformerTest {
 
     assertThat(norms).isPresent();
     assertThat(norms.get().select("li")).hasSize(1);
-    assertThat(norms.get().text()).contains("PatG, Patentgesetz § 1");
+    assertThat(norms.get().text()).contains("PatG, § 1");
 
     assertThat(previousDecisions).isPresent();
     assertThat(previousDecisions.get().select("li")).hasSize(1);
@@ -186,7 +184,8 @@ class CaselawPdfXsltTransformerTest {
 
     assertThat(norms).isPresent();
     assertThat(norms.get().select("li")).hasSize(3);
-    assertThat(norms.get().text()).contains("PatG § 1", "BGB § 5 Abs. 1", "HGB, Handelsgesetzbuch");
+    assertThat(norms.get().text())
+        .contains("PatG, § 1", "BGB, § 5 Abs. 1", "HGB");
 
     assertThat(previousDecisions).isPresent();
     assertThat(previousDecisions.get().select("li")).hasSize(2);
