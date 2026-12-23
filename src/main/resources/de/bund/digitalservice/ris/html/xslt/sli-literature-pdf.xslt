@@ -41,23 +41,23 @@
 
                 <xsl:call-template name="titles"/>
                 <dl class="metadata">
-                    <xsl:call-template name="ausgabe-metadata"/>
                     <xsl:call-template name="dokumenttyp-metadata"/>
+                    <xsl:call-template name="fundstellen-metadata"/>
                     <xsl:call-template name="verfasser-metadata"/>
+                    <xsl:call-template name="veroeffentlichungsjahre-metadata"/>
+                    <xsl:call-template name="normen-metadata"/>
                     <xsl:call-template name="bearbeiter-metadata"/>
                     <xsl:call-template name="mitarbeiter-metadata"/>
+                    <xsl:call-template name="urheber-metadata"/>
                     <xsl:call-template name="begruender-metadata"/>
                     <xsl:call-template name="herausgeber-personen-metadata"/>
                     <xsl:call-template name="herausgeber-institutionen-metadata"/>
-                    <xsl:call-template name="urheber-metadata"/>
                     <xsl:call-template name="verlagsangaben-metadata"/>
-                    <xsl:call-template name="veroeffentlichungsjahre-metadata"/>
-                    <xsl:call-template name="hochschulschriftenvermerke-metadata"/>
+                    <xsl:call-template name="ausgabe-metadata"/>
                     <xsl:call-template name="bestellnummern-metadata"/>
                     <xsl:call-template name="teilbaende-metadata"/>
                     <xsl:call-template name="kongressvermerke-metadata"/>
-                    <xsl:call-template name="fundstellen-metadata"/>
-                    <xsl:call-template name="normen-metadata"/>
+                    <xsl:call-template name="hochschulschriftenvermerke-metadata"/>
                 </dl>
 
                 <xsl:call-template name="gliederung"/>

@@ -35,7 +35,7 @@
                 <dl class="metadata-pdf">
                     <xsl:call-template name="stand-pdf"/>
                     <xsl:call-template name="link-portal">
-                        <xsl:with-param name="base-url" select="'https://ris-portal-staging.dev.tech.digitalservice.dev/literaturnachweise/'"/>
+                        <xsl:with-param name="base-url" select="'https://testphase.rechtsinformationen.bund.de/literaturnachweise/'"/>
                         <xsl:with-param name="documentnumber" select="normalize-space($work/akn:FRBRalias[@name='dokumentnummer']/@value)"/>
                     </xsl:call-template>
                 </dl>
@@ -43,14 +43,14 @@
                 <xsl:call-template name="titles"/>
                 <dl class="metadata">
                     <xsl:call-template name="dokumenttyp-metadata"/>
-                    <xsl:call-template name="verfasser-metadata"/>
-                    <xsl:call-template name="mitarbeiter-metadata"/>
-                    <xsl:call-template name="urheber-metadata"/>
-                    <xsl:call-template name="veroeffentlichungsjahre-metadata"/>
-                    <xsl:call-template name="kongressvermerke-metadata"/>
                     <xsl:call-template name="uli-fundstelle-metadata"/>
                     <xsl:call-template name="fundstellen-metadata"/>
+                    <xsl:call-template name="verfasser-metadata"/>
+                    <xsl:call-template name="veroeffentlichungsjahre-metadata"/>
                     <xsl:call-template name="normen-metadata"/>
+                    <xsl:call-template name="mitarbeiter-metadata"/>
+                    <xsl:call-template name="urheber-metadata"/>
+                    <xsl:call-template name="kongressvermerke-metadata"/>
                 </dl>
 
                 <xsl:call-template name="gliederung"/>
