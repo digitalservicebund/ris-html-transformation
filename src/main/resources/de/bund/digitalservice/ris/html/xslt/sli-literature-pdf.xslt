@@ -78,6 +78,7 @@
         <xsl:call-template name="person-role-metadata">
             <xsl:with-param name="label" select="'Bearbeiter:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:bearbeiterListe/ris:bearbeiter[normalize-space()]"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -85,6 +86,7 @@
         <xsl:call-template name="person-role-metadata">
             <xsl:with-param name="label" select="'Begründer:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:begruenderListe/ris:begruender[normalize-space()]"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -96,6 +98,7 @@
             <xsl:with-param name="label" select="'Herausgeber:'"/>
             <xsl:with-param name="label-plural" select="'Herausgeber:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -105,6 +108,7 @@
             <xsl:with-param name="label" select="'Verlag:'"/>
             <xsl:with-param name="label-plural" select="'Verlage:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -114,6 +118,7 @@
             <xsl:with-param name="label" select="'Hochschule:'"/>
             <xsl:with-param name="label-plural" select="'Hochschulen:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -123,6 +128,7 @@
             <xsl:with-param name="label" select="'Bestellnummer:'"/>
             <xsl:with-param name="label-plural" select="'Bestellnummern:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -132,6 +138,7 @@
             <xsl:with-param name="label" select="'Teilband:'"/>
             <xsl:with-param name="label-plural" select="'Teilbände:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 

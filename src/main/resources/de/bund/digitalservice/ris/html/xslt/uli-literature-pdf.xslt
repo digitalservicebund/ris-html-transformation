@@ -68,6 +68,7 @@
             <xsl:with-param name="label-plural" select="'Fundstellen:'"/>
             <xsl:with-param name="label-lines" select="'1'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 

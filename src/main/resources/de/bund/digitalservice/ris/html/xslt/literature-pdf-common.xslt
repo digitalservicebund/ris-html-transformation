@@ -27,6 +27,7 @@
             <xsl:with-param name="label" select="'Dokumenttyp:'"/>
             <xsl:with-param name="label-plural" select="'Dokumenttypen:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -34,6 +35,7 @@
         <xsl:call-template name="person-role-metadata">
             <xsl:with-param name="label" select="'Autor:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:verfasserListe/ris:verfasser[normalize-space()]"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -41,6 +43,7 @@
         <xsl:call-template name="person-role-metadata">
             <xsl:with-param name="label" select="'Mitarbeiter:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:mitarbeiterListe/ris:mitarbeiter[normalize-space()]"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -48,10 +51,12 @@
         <xsl:param name="label" as="xs:string"/>
         <xsl:param name="label-plural" as="xs:string" select="$label"/>
         <xsl:param name="items" as="element()*"/>
+        <xsl:param name="item-layout" as="xs:string" select="'lines'"/>
         <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="$label"/>
             <xsl:with-param name="label-plural" select="$label-plural"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="$item-layout"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -72,6 +77,7 @@
             <xsl:with-param name="label" select="'Urheber:'"/>
             <xsl:with-param name="label-plural" select="'Urheber:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:urheberListe/ris:urheber[normalize-space()]"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -81,6 +87,7 @@
             <xsl:with-param name="label" select="'Veröffentlichungsjahr:'"/>
             <xsl:with-param name="label-plural" select="'Veröffentlichungsjahre:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -90,6 +97,7 @@
             <xsl:with-param name="label" select="'Kongress:'"/>
             <xsl:with-param name="label-plural" select="'Kongresse:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -100,15 +108,17 @@
             <xsl:with-param name="label-plural" select="'Fundstellen:'"/>
             <xsl:with-param name="label-lines" select="'2'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="normen-metadata">
         <xsl:variable name="items" select="$risMeta/ris:referenzenNorm/ris:referenzNorm"/>
-        <xsl:call-template name="metadata-chip-list-row">
+        <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Norm:'"/>
             <xsl:with-param name="label-plural" select="'Normen:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'chips'"/>
         </xsl:call-template>
     </xsl:template>
 

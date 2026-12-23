@@ -24,51 +24,51 @@
         <xsl:param name="label-plural" as="xs:string" select="$label"/>
         <xsl:param name="items" as="node()*"/>
         <xsl:param name="label-lines" as="xs:string" select="'1'"/>
+        <xsl:param name="item-layout" as="xs:string" select="'lines'"/>
         <xsl:variable name="formatted-items">
-            <ul>
+            <items>
                 <xsl:for-each select="$items">
                     <xsl:variable name="item">
                         <xsl:apply-templates select="." mode="pdf-metadata-list-item"/>
                     </xsl:variable>
                     <xsl:if test="normalize-space(string($item))">
-                        <li><xsl:copy-of select="$item/node()"/></li>
+                        <item><xsl:copy-of select="$item/node()"/></item>
                     </xsl:if>
                 </xsl:for-each>
-            </ul>
+            </items>
         </xsl:variable>
-        <xsl:if test="$formatted-items/ul/li">
+        <xsl:if test="$formatted-items/items/item">
+            <xsl:variable name="value">
+                <xsl:choose>
+                    <xsl:when test="$item-layout = 'lines'">
+                        <ul>
+                            <xsl:for-each select="$formatted-items/items/item">
+                                <li><xsl:copy-of select="node()"/></li>
+                            </xsl:for-each>
+                        </ul>
+                    </xsl:when>
+                    <xsl:when test="$item-layout = 'comma-separated'">
+                        <xsl:for-each select="$formatted-items/items/item">
+                            <xsl:if test="position() gt 1"><xsl:text>, </xsl:text></xsl:if>
+                            <xsl:copy-of select="node()"/>
+                        </xsl:for-each>
+                    </xsl:when>
+                    <xsl:when test="$item-layout = 'chips'">
+                        <xsl:for-each select="$formatted-items/items/item">
+                            <span class="metadata-chip"><xsl:copy-of select="node()"/></span>
+                        </xsl:for-each>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:message terminate="yes">Unsupported metadata item layout: <xsl:value-of select="$item-layout"/></xsl:message>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
             <xsl:call-template name="metadata-row">
                 <xsl:with-param name="label" select="$label"/>
                 <xsl:with-param name="label-plural" select="$label-plural"/>
-                <xsl:with-param name="item-count" select="count($formatted-items/ul/li)"/>
+                <xsl:with-param name="item-count" select="count($formatted-items/items/item)"/>
                 <xsl:with-param name="label-lines" select="$label-lines"/>
-                <xsl:with-param name="value" select="$formatted-items/ul"/>
-            </xsl:call-template>
-        </xsl:if>
-    </xsl:template>
-
-    <xsl:template name="metadata-chip-list-row">
-        <xsl:param name="label" as="xs:string"/>
-        <xsl:param name="label-plural" as="xs:string" select="$label"/>
-        <xsl:param name="items" as="node()*"/>
-        <xsl:param name="label-lines" as="xs:string" select="'1'"/>
-        <xsl:variable name="chips">
-            <xsl:for-each select="$items">
-                <xsl:variable name="item">
-                    <xsl:apply-templates select="." mode="pdf-metadata-list-item"/>
-                </xsl:variable>
-                <xsl:if test="normalize-space(string($item))">
-                    <span class="metadata-chip"><xsl:copy-of select="$item/node()"/></span>
-                </xsl:if>
-            </xsl:for-each>
-        </xsl:variable>
-        <xsl:if test="$chips/span">
-            <xsl:call-template name="metadata-row">
-                <xsl:with-param name="label" select="$label"/>
-                <xsl:with-param name="label-plural" select="$label-plural"/>
-                <xsl:with-param name="item-count" select="count($chips/span)"/>
-                <xsl:with-param name="label-lines" select="$label-lines"/>
-                <xsl:with-param name="value" select="$chips/span"/>
+                <xsl:with-param name="value" select="$value/node()"/>
             </xsl:call-template>
         </xsl:if>
     </xsl:template>
