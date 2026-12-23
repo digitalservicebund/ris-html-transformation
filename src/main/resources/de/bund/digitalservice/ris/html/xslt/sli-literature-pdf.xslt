@@ -50,8 +50,7 @@
                     <xsl:call-template name="mitarbeiter-metadata"/>
                     <xsl:call-template name="urheber-metadata"/>
                     <xsl:call-template name="begruender-metadata"/>
-                    <xsl:call-template name="herausgeber-personen-metadata"/>
-                    <xsl:call-template name="herausgeber-institutionen-metadata"/>
+                    <xsl:call-template name="herausgeber-metadata"/>
                     <xsl:call-template name="verlagsangaben-metadata"/>
                     <xsl:call-template name="ausgabe-metadata"/>
                     <xsl:call-template name="bestellnummern-metadata"/>
@@ -88,19 +87,14 @@
         </xsl:call-template>
     </xsl:template>
 
-    <xsl:template name="herausgeber-personen-metadata">
-        <xsl:call-template name="person-role-metadata">
-            <xsl:with-param name="label" select="'Herausgeber:'"/>
-            <xsl:with-param name="label-plural" select="'Herausgeber:'"/>
-            <xsl:with-param name="items" select="$risMeta/ris:herausgeberPersonen/ris:herausgeberPerson[normalize-space()]"/>
-        </xsl:call-template>
-    </xsl:template>
-
-    <xsl:template name="herausgeber-institutionen-metadata">
+    <xsl:template name="herausgeber-metadata">
+        <xsl:variable name="items" as="element()*"
+                      select="($risMeta/ris:herausgeberInstitutionen/ris:herausgeberInstitution[normalize-space()],
+                              $risMeta/ris:herausgeberPersonen/ris:herausgeberPerson[normalize-space()])"/>
         <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Herausgeber:'"/>
             <xsl:with-param name="label-plural" select="'Herausgeber:'"/>
-            <xsl:with-param name="items" select="$risMeta/ris:herausgeberInstitutionen/ris:herausgeberInstitution[normalize-space()]"/>
+            <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
 
