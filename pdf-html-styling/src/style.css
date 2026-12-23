@@ -27,11 +27,18 @@ html {
 
     @bottom-right {
         @apply ris-body3-regular;
-        content: counter(page) " von " counter(pages);
+        width: 25%;
+        white-space: nowrap;
+        text-align: right;
+        content: counter(page) "\00a0von\00a0" counter(pages);
     }
 
     @bottom-left {
         @apply ris-body3-regular;
+        width: 75%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
         content: string(document-title);
     }
 }
@@ -156,6 +163,55 @@ dl.metadata {
     }
     > div > dd {
         @apply ris-body2-regular w-3/4 wrap-anywhere;
+        line-height: normal;
+    }
+}
+
+/* Place a box around each metadata element, while keeping the label and texts at the same spot where they would be
+   without the box */
+
+dl.metadata .metadata-chip-list {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 2px;
+    row-gap: 4px;
+    vertical-align: baseline;
+    line-height: normal;
+    margin-inline-start: -4px;
+}
+
+dl.metadata .metadata-chip {
+    @apply border border-solid border-gray-300 px-4;
+    display: inline-block;
+    position: relative;
+    vertical-align: baseline;
+    line-height: normal;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    padding-block-start: 0;
+    padding-block-end: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+
+    &::before {
+        @apply border border-solid border-gray-300;
+        content: "";
+        position: absolute;
+        inset-block-start: -2px;
+        inset-inline: -1px;
+        height: 3px;
+        border-bottom: 0;
+    }
+
+    &::after {
+        @apply border border-solid border-gray-300;
+        content: "";
+        position: absolute;
+        inset-block-end: -2px;
+        inset-inline: -1px;
+        height: 3px;
+        border-top: 0;
     }
 }
 
@@ -175,7 +231,13 @@ dl.metadata-pdf {
     @apply ris-subhead-regular mt-32 wrap-break-word hyphens-auto;
 }
 
-.case-law .langtexte {
+:is(
+    .case-law .langtexte,
+    .literature #gliederung,
+    .literature #kurzreferat,
+    .literature #zusaetzliche-titel,
+    .literature #gesamtfussnoten
+) {
     h2 {
         @apply ris-heading3-bold my-24 block;
         break-after: avoid;
@@ -184,16 +246,6 @@ dl.metadata-pdf {
     p {
         @apply mb-16 wrap-break-word hyphens-auto;
         unicode-bidi: isolate;
-    }
-
-    #gliederung {
-        p {
-            @apply mb-0;
-        }
-    }
-
-    section > p {
-        @apply pl-(--border-number-min-width);
     }
 
     ul {
@@ -218,10 +270,6 @@ dl.metadata-pdf {
         @apply list-none;
     }
 
-    section > ul {
-        @apply ml-(--border-number-min-width);
-    }
-
     table[border="1"] :is(th, td) {
         @apply border border-solid border-black px-4;
     }
@@ -237,8 +285,37 @@ dl.metadata-pdf {
         }
     }
 
-    #gliederung blockquote {
-        @apply ml-32;
+    h3 {
+        @apply ris-heading3-regular text-center;
+    }
+
+    h4 {
+        @apply ris-body1-bold text-center;
+    }
+}
+
+.literature #gliederung ul,
+.literature #gesamtfussnoten ul {
+    @apply m-0 list-none p-0;
+}
+
+.case-law .langtexte {
+    #gliederung {
+        p {
+            @apply mb-0;
+        }
+
+        blockquote {
+            @apply ml-32;
+        }
+    }
+
+    section > p {
+        @apply pl-(--border-number-min-width);
+    }
+
+    section > ul {
+        @apply ml-(--border-number-min-width);
     }
 
     #gruende blockquote {
@@ -251,14 +328,6 @@ dl.metadata-pdf {
         & + blockquote {
             @apply mt-0;
         }
-    }
-
-    h3 {
-        @apply ris-heading3-regular text-center;
-    }
-
-    h4 {
-        @apply ris-body1-bold text-center;
     }
 
     .border-number-link {

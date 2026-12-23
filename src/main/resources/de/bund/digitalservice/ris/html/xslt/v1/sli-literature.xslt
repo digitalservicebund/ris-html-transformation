@@ -13,30 +13,21 @@
 	<!-- Kongresse referenced from the Kongressvermerke via refersTo -->
 	<xsl:key name="kongress" match="ris:kongresse/ris:kongress" use="concat('#', @eId)"/>
 
-	<!-- Titles in order of priority: the first one is the main title, the others are
-	     rendered as additional titles. -->
-	<xsl:variable name="titles" as="node()*" select="(
-		$work/akn:FRBRalias[@name='haupttitel']/@value,
-		$work/akn:FRBRalias[@name='dokumentarischerTitel']/@value,
-		$work/akn:FRBRalias[@name='haupttitelzusatz']/@value,
-		//ris:titelkurzformen/ris:titelkurzform,
-		//ris:gesamttitelangaben/ris:gesamttitel,
-		//ris:sonstigerSachtitelListe/ris:sonstigerSachtitel)"/>
-
 	<xsl:template match="akn:doc">
 		<html lang="de">
 			<head>
 				<meta charset="utf-8"/>
 				<title>
 					<xsl:call-template name="render-title">
-						<xsl:with-param name="node" select="$titles[1]"/>
+						<xsl:with-param name="node" select="$literature-titles[1]"/>
 					</xsl:call-template>
 				</title>
 				<xsl:call-template name="metadata"/>
 				<xsl:call-template name="references"/>
 			</head>
 			<body>
-				<xsl:call-template name="titles"/>
+				<xsl:call-template name="main-title"/>
+				<xsl:call-template name="additional-titles"/>
 				<xsl:call-template name="gliederung"/>
 				<xsl:call-template name="kurzreferat"/>
 				<xsl:call-template name="fussnoten"/>
@@ -85,7 +76,12 @@
 				<ul>
 					<xsl:for-each select="$verlagsangaben">
 						<xsl:variable name="verlag" select="key('organisation', @refersTo)[1]"/>
-						<li><xsl:value-of select="string-join((normalize-space(.), normalize-space($verlag/ris:ort))[. != ''], ', ')"/></li>
+						<li>
+							<xsl:call-template name="format-verlagsangabe">
+								<xsl:with-param name="verlagsangabe" select="."/>
+								<xsl:with-param name="organisation" select="$verlag"/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>
@@ -98,7 +94,12 @@
 				<ul>
 					<xsl:for-each select="$hochschulschriftenvermerke">
 						<xsl:variable name="hochschule" select="key('organisation', @refersTo)[1]"/>
-						<li><xsl:value-of select="string-join((normalize-space(.), normalize-space($hochschule/ris:jahr))[. != ''], ', ')"/></li>
+						<li>
+							<xsl:call-template name="format-hochschulschriftenvermerk">
+								<xsl:with-param name="vermerk" select="."/>
+								<xsl:with-param name="hochschule" select="$hochschule"/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>
@@ -133,7 +134,12 @@
 				<ul>
 					<xsl:for-each select="$kongressvermerke">
 						<xsl:variable name="kongress" select="key('kongress', @refersTo)[1]"/>
-						<li><xsl:value-of select="string-join((normalize-space(.), $kongress/(ris:jahr, ris:ort, ris:land)/normalize-space())[. != ''], ', ')"/></li>
+						<li>
+							<xsl:call-template name="format-kongressvermerk">
+								<xsl:with-param name="vermerk" select="."/>
+								<xsl:with-param name="kongress" select="$kongress"/>
+							</xsl:call-template>
+						</li>
 					</xsl:for-each>
 				</ul>
 			</template>

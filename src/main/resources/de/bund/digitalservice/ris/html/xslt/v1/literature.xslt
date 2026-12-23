@@ -11,6 +11,7 @@
 	<xsl:strip-space elements="*"/>
 
 	<xsl:include href="../references.xslt"/>
+	<xsl:include href="literature-formatters.xslt"/>
 
 	<!-- ================================================================
 	     Section visibility parameters shared by SLI and ULI, overridden with false() by the PDF stylesheets to hide a section.
@@ -23,40 +24,15 @@
 	<xsl:variable name="refs" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences"/>
 	<xsl:variable name="risMeta" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:proprietary/ris:meta"/>
 
-	<!-- render titles -->
-	<xsl:template name="titles">
-		<xsl:if test="$titles[1]">
-			<h1 id="title">
-				<xsl:call-template name="render-title">
-					<xsl:with-param name="node" select="$titles[1]"/>
-				</xsl:call-template>
-			</h1>
-		</xsl:if>
-		<xsl:if test="$titles[2]">
-			<section id="zusaetzliche-titel">
-				<h2>Zusätzliche Titel</h2>
-				<xsl:for-each select="$titles[position() > 1]">
-					<p>
-						<xsl:call-template name="render-title">
-							<xsl:with-param name="node" select="."/>
-						</xsl:call-template>
-					</p>
-				</xsl:for-each>
+	<!-- render the kurzreferat as a section -->
+	<xsl:template name="kurzreferat">
+		<xsl:variable name="kurzreferat" select="/akn:akomaNtoso/akn:doc/akn:mainBody/akn:div[normalize-space()]"/>
+		<xsl:if test="$kurzreferat">
+			<section id="kurzreferat">
+				<h2>Kurzreferat</h2>
+				<xsl:apply-templates select="$kurzreferat/node()" mode="html"/>
 			</section>
 		</xsl:if>
-	</xsl:template>
-
-	<!-- Gesamttitel are rendered as "Titel Bandbezeichnung", all other titles as they come. -->
-	<xsl:template name="render-title">
-		<xsl:param name="node"/>
-		<xsl:choose>
-			<xsl:when test="$node[self::ris:gesamttitel]">
-				<xsl:value-of select="string-join(($node/ris:titel, $node/ris:bandbezeichnung)[normalize-space()], ' ')"/>
-			</xsl:when>
-			<xsl:otherwise>
-				<xsl:value-of select="$node"/>
-			</xsl:otherwise>
-		</xsl:choose>
 	</xsl:template>
 
 	<!-- render gliederung (outline) as a section, one li per non-blank gliederungseintrag -->
@@ -70,17 +46,6 @@
 						<li><xsl:value-of select="normalize-space(.)"/></li>
 					</xsl:for-each>
 				</ul>
-			</section>
-		</xsl:if>
-	</xsl:template>
-
-	<!-- render the kurzreferat as a section -->
-	<xsl:template name="kurzreferat">
-		<xsl:variable name="kurzreferat" select="/akn:akomaNtoso/akn:doc/akn:mainBody/akn:div[normalize-space()]"/>
-		<xsl:if test="$kurzreferat">
-			<section id="kurzreferat">
-				<h2>Kurzreferat</h2>
-				<xsl:apply-templates select="$kurzreferat/node()" mode="html"/>
 			</section>
 		</xsl:if>
 	</xsl:template>
@@ -162,14 +127,9 @@
 
 	<!-- Person names come as "Nachname, Vorname" and are rendered as "Vorname Nachname" -->
 	<xsl:template name="render-person-name">
-		<xsl:choose>
-			<xsl:when test="contains(., ',')">
-				<xsl:value-of select="normalize-space(concat(substring-after(., ','), ' ', substring-before(., ',')))"/>
-			</xsl:when>
-			<xsl:otherwise>
-				<xsl:value-of select="normalize-space(.)"/>
-			</xsl:otherwise>
-		</xsl:choose>
+		<xsl:call-template name="format-person-name">
+			<xsl:with-param name="name" select="string(.)"/>
+		</xsl:call-template>
 	</xsl:template>
 
 	<!-- render references as <template> blocks in the html head -->
@@ -203,42 +163,6 @@
 				<xsl:with-param name="format" select="'sli'"/>
 			</xsl:call-template>
 		</xsl:if>
-	</xsl:template>
-
-	<!-- ================================================================
-	     Rich text (e.g. the Kurzreferat in the akn:mainBody), rendered in mode "html".
-	     ris-literature only produces akn:p, akn:a, akn:br, akn:span, akn:sub, akn:sup and
-	     akn:inline (em, strong, hlf, noindex) here.
-	     ================================================================ -->
-	<xsl:template match="akn:p|akn:div|akn:span|akn:sub|akn:sup" mode="html">
-		<xsl:element name="{local-name()}">
-			<xsl:apply-templates mode="html"/>
-		</xsl:element>
-	</xsl:template>
-
-	<xsl:template match="akn:br" mode="html">
-		<br/>
-	</xsl:template>
-
-	<xsl:template match="akn:a[@href]" mode="html">
-		<a href="{@href}"><xsl:apply-templates mode="html"/></a>
-	</xsl:template>
-
-	<xsl:template match="akn:inline[@name='em']" mode="html">
-		<em><xsl:apply-templates mode="html"/></em>
-	</xsl:template>
-
-	<xsl:template match="akn:inline[@name='strong']" mode="html">
-		<strong><xsl:apply-templates mode="html"/></strong>
-	</xsl:template>
-
-	<!-- Any other element (e.g. akn:inline hlf or noindex) is unwrapped, keeping its content -->
-	<xsl:template match="*" mode="html">
-		<xsl:apply-templates mode="html"/>
-	</xsl:template>
-
-	<xsl:template match="text()" mode="html">
-		<xsl:value-of select="."/>
 	</xsl:template>
 
 	<xsl:template match="text()"/>

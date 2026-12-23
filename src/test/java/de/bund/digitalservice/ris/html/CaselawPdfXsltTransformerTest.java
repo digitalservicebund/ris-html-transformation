@@ -91,6 +91,13 @@ class CaselawPdfXsltTransformerTest {
             "https://testphase.rechtsinformationen.bund.de/gerichtsentscheidungen/MPRE183880964");
     assertThat(document.select("dl.metadata").text())
         .contains("10. Juni 2013", "BPatG", "20 W (pat) 24/12");
+    var fileNumber =
+        document.select("dl.metadata > div").stream()
+            .filter(row -> row.select("dt").text().equals("Aktenzeichen:"))
+            .findFirst()
+            .orElseThrow();
+    assertThat(fileNumber.select(".metadata-chip")).hasSize(1);
+    assertThat(fileNumber.select(".metadata-chip").text()).isEqualTo("20 W (pat) 24/12");
     assertThat(document.select(".langtexte").text())
         .contains("Die Patentanmeldung 10 2009 007 910.6 mit der Bezeichnung");
   }
@@ -105,12 +112,8 @@ class CaselawPdfXsltTransformerTest {
             .findFirst()
             .orElseThrow();
 
-    assertThat(norms.select("li")).hasSize(10);
-    assertThat(norms.text())
-        .contains(
-            "PatG, Patentgesetz § 47 Abs 1 S 1",
-            "EAPatV, Verordnung über die elektronische Aktenführung bei dem Deutschen Patent- und Markenamt, dem Patentgericht und dem Bundesgerichtshof § 2",
-            "ZPO, Zivilprozessordnung § 315 Abs 1");
+    assertThat(norms.select(".metadata-chip")).hasSize(10);
+    assertThat(norms.text()).contains("PatG, § 47 Abs 1 S 1", "EAPatV, § 2", "ZPO, § 315 Abs 1");
   }
 
   @Test
@@ -138,8 +141,8 @@ class CaselawPdfXsltTransformerTest {
             .findFirst();
 
     assertThat(norms).isPresent();
-    assertThat(norms.get().select("li")).hasSize(1);
-    assertThat(norms.get().text()).contains("PatG, Patentgesetz § 1");
+    assertThat(norms.get().select(".metadata-chip")).hasSize(1);
+    assertThat(norms.get().text()).contains("PatG, § 1");
 
     assertThat(previousDecisions).isPresent();
     assertThat(previousDecisions.get().select("li")).hasSize(1);
@@ -156,8 +159,7 @@ class CaselawPdfXsltTransformerTest {
     assertThat(pendingDecisions.get().text()).contains("BGH, Urteil vom 3. April 2023 - AZ-A-1");
 
     assertThat(yearsOfDispute).isPresent();
-    assertThat(yearsOfDispute.get().select("li")).hasSize(1);
-    assertThat(yearsOfDispute.get().text()).contains("2024");
+    assertThat(yearsOfDispute.get().select("dd").text()).isEqualTo("2024");
   }
 
   @Test
@@ -185,8 +187,8 @@ class CaselawPdfXsltTransformerTest {
             .findFirst();
 
     assertThat(norms).isPresent();
-    assertThat(norms.get().select("li")).hasSize(3);
-    assertThat(norms.get().text()).contains("PatG § 1", "BGB § 5 Abs. 1", "HGB, Handelsgesetzbuch");
+    assertThat(norms.get().select(".metadata-chip")).hasSize(3);
+    assertThat(norms.get().text()).contains("PatG, § 1", "BGB, § 5 Abs. 1", "HGB");
 
     assertThat(previousDecisions).isPresent();
     assertThat(previousDecisions.get().select("li")).hasSize(2);
@@ -209,8 +211,7 @@ class CaselawPdfXsltTransformerTest {
             "BSG, Beschluss vom 28. Juni 2017 - AZ-A-2");
 
     assertThat(yearsOfDispute).isPresent();
-    assertThat(yearsOfDispute.get().select("li")).hasSize(2);
-    assertThat(yearsOfDispute.get().text()).contains("2023", "2024");
+    assertThat(yearsOfDispute.get().select("dd").text()).isEqualTo("2023, 2024");
   }
 
   @Test
