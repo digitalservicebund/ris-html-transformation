@@ -106,7 +106,6 @@
         <xsl:call-template name="metadata-list-row">
             <xsl:with-param name="label" select="'Fundstelle:'"/>
             <xsl:with-param name="label-plural" select="'Fundstellen:'"/>
-            <xsl:with-param name="label-lines" select="'2'"/>
             <xsl:with-param name="items" select="$items"/>
             <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
