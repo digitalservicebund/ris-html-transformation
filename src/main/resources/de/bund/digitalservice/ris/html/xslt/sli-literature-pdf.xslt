@@ -90,16 +90,16 @@
 
     <xsl:template name="herausgeber-personen-metadata">
         <xsl:call-template name="person-role-metadata">
-            <xsl:with-param name="label" select="'Herausgeber (Person):'"/>
-            <xsl:with-param name="label-plural" select="'Herausgeber (Personen):'"/>
+            <xsl:with-param name="label" select="'Herausgeber:'"/>
+            <xsl:with-param name="label-plural" select="'Herausgeber:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:herausgeberPersonen/ris:herausgeberPerson[normalize-space()]"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template name="herausgeber-institutionen-metadata">
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Herausgeber (Institution):'"/>
-            <xsl:with-param name="label-plural" select="'Herausgeber (Institutionen):'"/>
+            <xsl:with-param name="label" select="'Herausgeber:'"/>
+            <xsl:with-param name="label-plural" select="'Herausgeber:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:herausgeberInstitutionen/ris:herausgeberInstitution[normalize-space()]"/>
         </xsl:call-template>
     </xsl:template>
@@ -107,8 +107,8 @@
     <xsl:template name="verlagsangaben-metadata">
         <xsl:variable name="items" select="$risMeta/ris:verlagsangaben/ris:verlagsangabe[normalize-space()]"/>
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Verlagsangabe:'"/>
-            <xsl:with-param name="label-plural" select="'Verlagsangaben:'"/>
+            <xsl:with-param name="label" select="'Verlag:'"/>
+            <xsl:with-param name="label-plural" select="'Verlage:'"/>
             <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
@@ -116,8 +116,8 @@
     <xsl:template name="hochschulschriftenvermerke-metadata">
         <xsl:variable name="items" select="$risMeta/ris:hochschulschriftenvermerke/ris:hochschulschriftenvermerk[normalize-space()]"/>
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Hochschulschriftenvermerk:'"/>
-            <xsl:with-param name="label-plural" select="'Hochschulschriftenvermerke:'"/>
+            <xsl:with-param name="label" select="'Hochschule:'"/>
+            <xsl:with-param name="label-plural" select="'Hochschulen:'"/>
             <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
@@ -125,8 +125,8 @@
     <xsl:template name="bestellnummern-metadata">
         <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:identification/akn:FRBRManifestation/akn:FRBRalias[normalize-space(@value)]/@value"/>
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Internationale Standardnummer (ISBN/ISSN):'"/>
-            <xsl:with-param name="label-plural" select="'Internationale Standardnummern (ISBN/ISSN):'"/>
+            <xsl:with-param name="label" select="'Bestellnummer:'"/>
+            <xsl:with-param name="label-plural" select="'Bestellnummern:'"/>
             <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>

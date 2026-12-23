@@ -32,7 +32,7 @@
 
     <xsl:template name="verfasser-metadata">
         <xsl:call-template name="person-role-metadata">
-            <xsl:with-param name="label" select="'Verfasser:'"/>
+            <xsl:with-param name="label" select="'Autor:'"/>
             <xsl:with-param name="items" select="$risMeta/ris:verfasserListe/ris:verfasser[normalize-space()]"/>
         </xsl:call-template>
     </xsl:template>
@@ -87,8 +87,8 @@
     <xsl:template name="kongressvermerke-metadata">
         <xsl:variable name="items" select="$risMeta/ris:kongressvermerke/ris:kongressvermerk[normalize-space()]"/>
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Kongressvermerk:'"/>
-            <xsl:with-param name="label-plural" select="'Kongressvermerke:'"/>
+            <xsl:with-param name="label" select="'Kongress:'"/>
+            <xsl:with-param name="label-plural" select="'Kongresse:'"/>
             <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
@@ -96,8 +96,8 @@
     <xsl:template name="fundstellen-metadata">
         <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:fundstelleSelbststaendig[(normalize-space(ris:titel) or normalize-space(ris:zitatstelle))]"/>
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Fundstelle in selbstständiger Literatur:'"/>
-            <xsl:with-param name="label-plural" select="'Fundstellen in selbstständiger Literatur:'"/>
+            <xsl:with-param name="label" select="'Fundstelle:'"/>
+            <xsl:with-param name="label-plural" select="'Fundstellen:'"/>
             <xsl:with-param name="label-lines" select="'2'"/>
             <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>

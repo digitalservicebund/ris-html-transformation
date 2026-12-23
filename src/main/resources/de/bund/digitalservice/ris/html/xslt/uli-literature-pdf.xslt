@@ -35,7 +35,7 @@
                 <dl class="metadata-pdf">
                     <xsl:call-template name="stand-pdf"/>
                     <xsl:call-template name="link-portal">
-                        <xsl:with-param name="base-url" select="'https://testphase.rechtsinformationen.bund.de/literaturnachweise/'"/>
+                        <xsl:with-param name="base-url" select="'https://ris-portal-staging.dev.tech.digitalservice.dev/literaturnachweise/'"/>
                         <xsl:with-param name="documentnumber" select="normalize-space($work/akn:FRBRalias[@name='dokumentnummer']/@value)"/>
                     </xsl:call-template>
                 </dl>
@@ -63,9 +63,9 @@
     <xsl:template name="uli-fundstelle-metadata">
         <xsl:variable name="items" select="/akn:akomaNtoso/akn:doc/akn:meta/akn:analysis/akn:otherReferences/akn:implicitReference/ris:fundstelle[(normalize-space(ris:periodikum/ris:abkuerzung) or normalize-space(ris:periodikum/ris:titel) or normalize-space(ris:zitatstelle))]"/>
         <xsl:call-template name="metadata-list-row">
-            <xsl:with-param name="label" select="'Fundstelle in unselbstständiger Literatur:'"/>
-            <xsl:with-param name="label-plural" select="'Fundstellen in unselbstständiger Literatur:'"/>
-            <xsl:with-param name="label-lines" select="'2'"/>
+            <xsl:with-param name="label" select="'Fundstelle:'"/>
+            <xsl:with-param name="label-plural" select="'Fundstellen:'"/>
+            <xsl:with-param name="label-lines" select="'1'"/>
             <xsl:with-param name="items" select="$items"/>
         </xsl:call-template>
     </xsl:template>
