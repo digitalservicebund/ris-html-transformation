@@ -116,6 +116,7 @@
             <xsl:with-param name="label" select="'Aktenzeichen:'" />
             <xsl:with-param name="label-plural" select="'Aktenzeichen:'"/>
             <xsl:with-param name="items" select="akn:meta/akn:identification/akn:FRBRWork/akn:FRBRalias[@name='aktenzeichen' and normalize-space(@value) != '']/@value"/>
+            <xsl:with-param name="item-layout" select="'chips'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -139,6 +140,7 @@
             <xsl:with-param name="label" select="'Streitjahr:'"/>
             <xsl:with-param name="label-plural" select="'Streitjahre:'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'comma-separated'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -156,6 +158,7 @@
             <xsl:with-param name="label-plural" select="'Vorgehende Entscheidungen:'"/>
             <xsl:with-param name="label-lines" select="'2'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -166,6 +169,7 @@
             <xsl:with-param name="label-plural" select="'Nachgehende Entscheidungen:'"/>
             <xsl:with-param name="label-lines" select="'2'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
@@ -176,6 +180,7 @@
             <xsl:with-param name="label-plural" select="'Nachgehende Entscheidungen (anhängig):'"/>
             <xsl:with-param name="label-lines" select="'2'"/>
             <xsl:with-param name="items" select="$items"/>
+            <xsl:with-param name="item-layout" select="'lines'"/>
         </xsl:call-template>
     </xsl:template>
 
