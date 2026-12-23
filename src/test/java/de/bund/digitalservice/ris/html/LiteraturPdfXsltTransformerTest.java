@@ -60,8 +60,7 @@ class LiteraturPdfXsltTransformerTest {
     assertThat(sliReferences.select("li"))
         .extracting(Element::text)
         .containsExactly(
-            "Titel des Sammelwerks 1 2020, 1-10 (Schriftenreihe, Bd 1)",
-            "Titel des Sammelwerks 2");
+            "Titel des Sammelwerks 1 2020, 1-10 (Schriftenreihe, Bd 1)", "Titel des Sammelwerks 2");
   }
 
   @Test
@@ -95,8 +94,7 @@ class LiteraturPdfXsltTransformerTest {
   }
 
   @Test
-  void testTransform_sliSample_omitsLongTitleAndReferencesWithoutAbbreviation()
-      throws IOException {
+  void testTransform_sliSample_omitsLongTitleAndReferencesWithoutAbbreviation() throws IOException {
     String samplePath = "/samples/literature/v1/sli/sli_partial_data.xml";
     String xml = readSample(samplePath);
     String xmlWithMissingAbbreviation =
@@ -107,7 +105,8 @@ class LiteraturPdfXsltTransformerTest {
 
     Document document =
         Jsoup.parse(
-            XSLT_TRANSFORMER.transform(xmlWithMissingAbbreviation.getBytes(StandardCharsets.UTF_8)));
+            XSLT_TRANSFORMER.transform(
+                xmlWithMissingAbbreviation.getBytes(StandardCharsets.UTF_8)));
 
     Element norms = metadataRow(document, "Normen:");
     assertThat(norms.select(".metadata-chip"))
@@ -116,7 +115,8 @@ class LiteraturPdfXsltTransformerTest {
   }
 
   private Document transformSample(String samplePath) throws IOException {
-    return Jsoup.parse(XSLT_TRANSFORMER.transform(readSample(samplePath).getBytes(StandardCharsets.UTF_8)));
+    return Jsoup.parse(
+        XSLT_TRANSFORMER.transform(readSample(samplePath).getBytes(StandardCharsets.UTF_8)));
   }
 
   private String readSample(String samplePath) throws IOException {

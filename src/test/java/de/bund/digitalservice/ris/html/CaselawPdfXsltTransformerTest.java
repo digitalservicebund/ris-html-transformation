@@ -113,9 +113,7 @@ class CaselawPdfXsltTransformerTest {
             .orElseThrow();
 
     assertThat(norms.select(".metadata-chip")).hasSize(10);
-    assertThat(norms.text())
-        .contains(
-            "PatG, § 47 Abs 1 S 1", "EAPatV, § 2", "ZPO, § 315 Abs 1");
+    assertThat(norms.text()).contains("PatG, § 47 Abs 1 S 1", "EAPatV, § 2", "ZPO, § 315 Abs 1");
   }
 
   @Test
@@ -190,8 +188,7 @@ class CaselawPdfXsltTransformerTest {
 
     assertThat(norms).isPresent();
     assertThat(norms.get().select(".metadata-chip")).hasSize(3);
-    assertThat(norms.get().text())
-        .contains("PatG, § 1", "BGB, § 5 Abs. 1", "HGB");
+    assertThat(norms.get().text()).contains("PatG, § 1", "BGB, § 5 Abs. 1", "HGB");
 
     assertThat(previousDecisions).isPresent();
     assertThat(previousDecisions.get().select("li")).hasSize(2);
