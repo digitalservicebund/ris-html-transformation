@@ -68,7 +68,7 @@
         </xsl:call-template>
     </xsl:template>
 
-    <xsl:template name="titles">
+    <xsl:template name="main-title">
         <xsl:if test="$literature-titles[1]">
             <h1 id="title">
                 <xsl:call-template name="render-title">
@@ -76,6 +76,9 @@
                 </xsl:call-template>
             </h1>
         </xsl:if>
+    </xsl:template>
+
+    <xsl:template name="additional-titles">
         <xsl:if test="$literature-titles[position() gt 1]">
             <section id="zusaetzliche-titel">
                 <h2>Zusätzliche Titel</h2>

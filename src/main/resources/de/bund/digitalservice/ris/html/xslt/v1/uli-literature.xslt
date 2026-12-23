@@ -21,7 +21,8 @@
 				<xsl:call-template name="references"/>
 			</head>
 			<body>
-				<xsl:call-template name="titles"/>
+				<xsl:call-template name="main-title"/>
+				<xsl:call-template name="additional-titles"/>
 				<xsl:call-template name="gliederung"/>
 				<xsl:call-template name="kurzreferat"/>
 			</body>
