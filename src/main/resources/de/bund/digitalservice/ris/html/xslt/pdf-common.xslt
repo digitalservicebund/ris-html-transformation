@@ -47,6 +47,32 @@
         </xsl:if>
     </xsl:template>
 
+    <xsl:template name="metadata-chip-list-row">
+        <xsl:param name="label" as="xs:string"/>
+        <xsl:param name="label-plural" as="xs:string" select="$label"/>
+        <xsl:param name="items" as="node()*"/>
+        <xsl:param name="label-lines" as="xs:string" select="'1'"/>
+        <xsl:variable name="chips">
+            <xsl:for-each select="$items">
+                <xsl:variable name="item">
+                    <xsl:apply-templates select="." mode="pdf-metadata-list-item"/>
+                </xsl:variable>
+                <xsl:if test="normalize-space(string($item))">
+                    <span class="metadata-chip"><xsl:copy-of select="$item/node()"/></span>
+                </xsl:if>
+            </xsl:for-each>
+        </xsl:variable>
+        <xsl:if test="$chips/span">
+            <xsl:call-template name="metadata-row">
+                <xsl:with-param name="label" select="$label"/>
+                <xsl:with-param name="label-plural" select="$label-plural"/>
+                <xsl:with-param name="item-count" select="count($chips/span)"/>
+                <xsl:with-param name="label-lines" select="$label-lines"/>
+                <xsl:with-param name="value" select="$chips/span"/>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
+
     <xsl:template match="node()|@*" mode="pdf-metadata-list-item">
         <xsl:value-of select="normalize-space(string(.))"/>
     </xsl:template>

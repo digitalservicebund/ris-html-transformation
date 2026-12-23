@@ -181,7 +181,7 @@
 
     <xsl:template name="normen-metadata">
         <xsl:variable name="items" select="akn:meta/akn:proprietary/ris:meta/ris:referenzenNorm/ris:referenzNorm" />
-        <xsl:call-template name="metadata-list-row">
+        <xsl:call-template name="metadata-chip-list-row">
             <xsl:with-param name="label" select="'Norm:'"/>
             <xsl:with-param name="label-plural" select="'Normen:'"/>
             <xsl:with-param name="items" select="$items"/>

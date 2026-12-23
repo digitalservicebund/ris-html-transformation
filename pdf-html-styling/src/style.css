@@ -156,6 +156,31 @@ dl.metadata {
     }
     > div > dd {
         @apply ris-body2-regular w-3/4 wrap-anywhere;
+        line-height: normal;
+    }
+}
+
+/* Place a box around each metadata element, while keeping the text-baseline the same as the label */
+dl.metadata .metadata-chip {
+    @apply border border-solid border-gray-300 px-4;
+    display: inline-block;
+    position: relative;
+    vertical-align: baseline;
+    line-height: normal;
+    border-top-color: transparent;
+    padding-block-start: 0;
+    padding-block-end: 2px;
+    margin-inline-end: 0.25rem;
+    margin-block-end: 0.25rem;
+
+    &::before {
+        @apply border border-solid border-gray-300;
+        content: "";
+        position: absolute;
+        inset-block-start: -2px;
+        inset-inline: -1px;
+        height: 3px;
+        border-bottom: 0;
     }
 }
 
