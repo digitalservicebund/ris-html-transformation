@@ -27,11 +27,18 @@ html {
 
     @bottom-right {
         @apply ris-body3-regular;
-        content: counter(page) " von " counter(pages);
+        width: 25%;
+        white-space: nowrap;
+        text-align: right;
+        content: counter(page) "\00a0von\00a0" counter(pages);
     }
 
     @bottom-left {
         @apply ris-body3-regular;
+        width: 75%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
         content: string(document-title);
     }
 }
