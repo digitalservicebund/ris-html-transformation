@@ -175,7 +175,13 @@ dl.metadata-pdf {
     @apply ris-subhead-regular mt-32 wrap-break-word hyphens-auto;
 }
 
-.case-law .langtexte {
+:is(
+    .case-law .langtexte,
+    .literature #gliederung,
+    .literature #kurzreferat,
+    .literature #zusaetzliche-titel,
+    .literature #gesamtfussnoten
+) {
     h2 {
         @apply ris-heading3-bold my-24 block;
         break-after: avoid;
@@ -184,16 +190,6 @@ dl.metadata-pdf {
     p {
         @apply mb-16 wrap-break-word hyphens-auto;
         unicode-bidi: isolate;
-    }
-
-    #gliederung {
-        p {
-            @apply mb-0;
-        }
-    }
-
-    section > p {
-        @apply pl-(--border-number-min-width);
     }
 
     ul {
@@ -218,10 +214,6 @@ dl.metadata-pdf {
         @apply list-none;
     }
 
-    section > ul {
-        @apply ml-(--border-number-min-width);
-    }
-
     table[border="1"] :is(th, td) {
         @apply border border-solid border-black px-4;
     }
@@ -237,8 +229,37 @@ dl.metadata-pdf {
         }
     }
 
-    #gliederung blockquote {
-        @apply ml-32;
+    h3 {
+        @apply ris-heading3-regular text-center;
+    }
+
+    h4 {
+        @apply ris-body1-bold text-center;
+    }
+}
+
+.literature #gliederung ul,
+.literature #gesamtfussnoten ul {
+    @apply m-0 list-none p-0;
+}
+
+.case-law .langtexte {
+    #gliederung {
+        p {
+            @apply mb-0;
+        }
+
+        blockquote {
+            @apply ml-32;
+        }
+    }
+
+    section > p {
+        @apply pl-(--border-number-min-width);
+    }
+
+    section > ul {
+        @apply ml-(--border-number-min-width);
     }
 
     #gruende blockquote {
@@ -251,14 +272,6 @@ dl.metadata-pdf {
         & + blockquote {
             @apply mt-0;
         }
-    }
-
-    h3 {
-        @apply ris-heading3-regular text-center;
-    }
-
-    h4 {
-        @apply ris-body1-bold text-center;
     }
 
     .border-number-link {
